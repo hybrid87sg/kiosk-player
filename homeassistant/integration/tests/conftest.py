@@ -1,4 +1,4 @@
-"""Test fixtures: a real Kiosk server (Node) and helpers to drive it as an admin would."""
+"""Test fixtures: a real Portal4U server (Node) and helpers to drive it as an admin would."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 
 
 class KioskServer:
-    """A running Kiosk server, and what an admin and a TV do on it."""
+    """A running Portal4U server, and what an admin and a TV do on it."""
 
     def __init__(self, port: int) -> None:
         self.url = f"http://127.0.0.1:{port}"
@@ -104,7 +104,7 @@ class KioskServer:
 
 @pytest.fixture
 def socket_enabled_localhost(socket_enabled):
-    """The real Kiosk server runs on this machine; the test may talk to it."""
+    """The real Portal4U server runs on this machine; the test may talk to it."""
     return
 
 
@@ -131,7 +131,7 @@ def _stop(process: subprocess.Popen) -> None:
 async def kiosk_server(socket_enabled_localhost, tmp_path):
     node = shutil.which("node")
     if node is None:
-        pytest.skip("Node.js is needed to run the real Kiosk server")
+        pytest.skip("Node.js is needed to run the real Portal4U server")
     loop = asyncio.get_running_loop()
     data_dir = str(tmp_path / "kiosk-data")
     os.makedirs(data_dir)

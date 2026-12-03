@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material3.Typography
+import androidx.compose.ui.res.painterResource
 import com.kiosk.player.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -170,7 +171,7 @@ fun PlayerApp(vm: PlayerViewModel) {
                 )
                 if (state.webKiosk != null) MountedScreen(state.mounting) { TouchToStart(onStart = { browsing = true }) }
             } else MountedScreen(mounting) { when (state) {
-                PlayerUi.Loading -> CenterMessage(title = "Kiosk Player", detail = "Starting…")
+                PlayerUi.Loading -> CenterMessage(title = "Portal4U Player", detail = "Starting…")
                 is PlayerUi.Setup -> SetupScreen(state.typeAddress, onFind = vm::findServer, onDemo = vm::chooseDemo, onServer = vm::chooseServer, onTurn = vm::turnPicture)
                 is PlayerUi.Finding -> FindingScreen(state, onChoose = vm::chooseFound, onAgain = vm::findServer, onType = vm::typeAddress, onBack = vm::backToSetup)
                 is PlayerUi.Pairing -> PairingScreen(
@@ -228,7 +229,11 @@ private fun SetupScreen(typeAddress: Boolean, onFind: () -> Unit, onDemo: () -> 
         verticalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Kiosk Player", fontSize = 48.sp, fontFamily = Headline, color = Cream)
+        // The Portal4U symbol beside the name (0.14.0).
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            Image(painterResource(R.drawable.portal4u_mark), contentDescription = null, modifier = Modifier.size(56.dp))
+            Text("Portal4U Player", fontSize = 48.sp, fontFamily = Headline, color = Cream)
+        }
         if (!showServer) {
             Text("How should this screen get its content?", fontSize = 24.sp, color = Muted)
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -239,7 +244,7 @@ private fun SetupScreen(typeAddress: Boolean, onFind: () -> Unit, onDemo: () -> 
             TvButton("Turn picture", onTurn, small = true)
             KeepInFrontSection(Modifier.widthIn(max = 900.dp))
         } else {
-            Text("Enter your Kiosk server's address", fontSize = 24.sp, color = Muted)
+            Text("Enter your Portal4U server's address", fontSize = 24.sp, color = Muted)
             OutlinedTextField(
                 value = address,
                 onValueChange = { address = it },
@@ -259,7 +264,7 @@ private fun SetupScreen(typeAddress: Boolean, onFind: () -> Unit, onDemo: () -> 
     }
 }
 
-/** Looking for the Kiosk server on this network, then (if there are several) choosing one. */
+/** Looking for the Portal4U server on this network, then (if there are several) choosing one. */
 @Composable
 private fun FindingScreen(
     state: PlayerUi.Finding,
@@ -278,7 +283,7 @@ private fun FindingScreen(
         val found = state.found
         when {
             found == null -> {
-                Text("Looking for your Kiosk server…", fontSize = 40.sp, fontFamily = Headline, color = Cream)
+                Text("Looking for your Portal4U server…", fontSize = 40.sp, fontFamily = Headline, color = Cream)
                 Text("Checking every device on this network. This takes a few seconds.", fontSize = 24.sp, color = Muted)
                 LinearProgressIndicator(Modifier.widthIn(max = 600.dp).fillMaxWidth(), color = Accent)
                 TvButton("Cancel", onBack, Modifier.focusRequester(first))
@@ -294,9 +299,9 @@ private fun FindingScreen(
             }
             else -> {
                 Text("Which server is this screen for?", fontSize = 40.sp, fontFamily = Headline, color = Cream)
-                Text("More than one Kiosk server answered on this network.", fontSize = 24.sp, color = Muted)
+                Text("More than one Portal4U server answered on this network.", fontSize = 24.sp, color = Muted)
                 found.forEachIndexed { i, server ->
-                    val name = server.siteName ?: "Kiosk server"
+                    val name = server.siteName ?: "Portal4U server"
                     val kind = if (server.role == "relay") "site relay" else "main server"
                     TvButton(
                         "$name · $kind · ${server.url.removePrefix("http://").trimEnd('/')}",
@@ -349,7 +354,7 @@ private fun PairingScreen(
                     QrCode(state.qrPayload, Modifier.size(252.dp))
                 }
                 Text(
-                    if (offline) "Works again once the server answers" else "Scan in the Kiosk Admin app",
+                    if (offline) "Works again once the server answers" else "Scan in the Portal4U Admin app",
                     fontSize = 15.sp, color = Muted,
                 )
             }
@@ -381,14 +386,14 @@ private fun PairingScreen(
                     Modifier.background(Color(0x33D98A68), RoundedCornerShape(4.dp)).border(1.dp, Accent, RoundedCornerShape(4.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     Column {
-                        Text("Can’t reach the Kiosk server", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Cream)
+                        Text("Can’t reach the Portal4U server", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Cream)
                         Text(state.problem.orEmpty(), fontSize = 16.sp, color = Soft, maxLines = 3)
                     }
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PairingStep(1, "On the Kiosk dashboard, open Screens. This TV is waiting under New screens: press Add.")
-                    PairingStep(2, if (portrait) "Or scan the QR code with Kiosk Admin, or type the code above." else "Or scan the QR code with Kiosk Admin, or type the code below.")
+                    PairingStep(1, "On the Portal4U dashboard, open Screens. This TV is waiting under New screens: press Add.")
+                    PairingStep(2, if (portrait) "Or scan the QR code with Portal4U Admin, or type the code above." else "Or scan the QR code with Portal4U Admin, or type the code below.")
                 }
             }
         }
@@ -518,7 +523,7 @@ private fun SettingsPanel(vm: PlayerViewModel, onClose: () -> Unit) {
                 if (vm.isDemo) "Demo mode · no server" else "Server: ${vm.serverUrl ?: "not set"}",
                 fontSize = 24.sp, color = Soft,
             )
-            Text("Kiosk Player ${BuildConfig.VERSION_NAME}", fontSize = 20.sp, color = Muted)
+            Text("Portal4U Player ${BuildConfig.VERSION_NAME}", fontSize = 20.sp, color = Muted)
             KeepInFrontSection()
             HomeScreenSection()
             AppUpdatesSection()
@@ -643,7 +648,7 @@ private fun HomeScreenSection(modifier: Modifier = Modifier) {
         Text(
             when {
                 isDefault -> "On · Android reopens the player whatever closes it. The Home button also leads here: use Leave for 15 minutes, then Open TV settings."
-                offered -> "Not chosen yet. Pick Kiosk Player as the home screen (choose Always), or run the command below."
+                offered -> "Not chosen yet. Pick Portal4U Player as the home screen (choose Always), or run the command below."
                 else -> "Off · the strongest protection against the player being closed, for TV boxes with a cleaner app."
             },
             fontSize = 20.sp,
@@ -699,8 +704,8 @@ private fun AppUpdatesSection(modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("App updates from the dashboard", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Cream)
         Text(
-            if (allowed) "Allowed · Kiosk Player ${BuildConfig.VERSION_NAME}. New versions are installed when someone presses Update on the dashboard."
-            else "Needs “Install unknown apps” for Kiosk Player, so the dashboard can update it without a USB stick.",
+            if (allowed) "Allowed · Portal4U Player ${BuildConfig.VERSION_NAME}. New versions are installed when someone presses Update on the dashboard."
+            else "Needs “Install unknown apps” for Portal4U Player, so the dashboard can update it without a USB stick.",
             fontSize = 20.sp,
             color = if (allowed) Muted else Warning,
         )

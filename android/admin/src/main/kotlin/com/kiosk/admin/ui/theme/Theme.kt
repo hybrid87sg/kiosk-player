@@ -1,4 +1,4 @@
-// The app's colour palette: the Kiosk dark brown look. One look, used whether
+// The app's colour palette: the Portal4U dark brown look. One look, used whether
 // the phone is in light or dark mode.
 package com.kiosk.admin.ui.theme
 

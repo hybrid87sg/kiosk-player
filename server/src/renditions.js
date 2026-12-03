@@ -311,7 +311,7 @@ function safeSource(media) {
   return true;
 }
 
-// Shown in Kiosk Admin and the web library for a file some boxes may not play.
+// Shown in Portal4U Admin and the web library for a file some boxes may not play.
 function playbackWarning(media, renditions, { transcodeEnabled = false, ffmpegAvailable = true } = {}) {
   if (!media || media.type !== 'video') return null;
   const oversize = Boolean(media.width && media.height && largerThan(media.width, media.height, PROFILES.h264_1080));

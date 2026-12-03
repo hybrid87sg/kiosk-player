@@ -27,7 +27,7 @@ cp "$root/server/package.json" "$root/server/package-lock.json" "$out/app/"
 cp -r "$root/server/src" "$out/app/src"
 cp -r "$root/server/public" "$out/app/public"
 
-# The Kiosk Player TV app, so screens can be updated from the dashboard (0.11.0).
+# The Portal4U Player TV app, so screens can be updated from the dashboard (0.11.0).
 # The release builds it first; without it the add-on simply offers no updates.
 mkdir -p "$out/app/player"
 apk="${PLAYER_APK:-$root/android/player/build/outputs/apk/debug/player-debug.apk}"

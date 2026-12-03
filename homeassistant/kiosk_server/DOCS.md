@@ -1,6 +1,6 @@
-# Kiosk Signage Server
+# Portal4U Server
 
-The server that **Kiosk Admin** (phone) and **Kiosk Player** (TV) connect to. It
+The server that **Portal4U Admin** (phone) and **Portal4U Player** (TV) connect to. It
 remembers your playlists, players and users, and passes your videos and pictures
 from Google Drive to the TVs.
 
@@ -18,12 +18,12 @@ Signing in doesn't involve Google: people use a username and password you make h
 1. Go to **Settings → Add-ons → Add-on store**, open the **⋮** menu (top right)
    and choose **Repositories**. Paste `https://github.com/hybrid87sg/kiosk-addons`,
    click **Add**, then **Close**, and refresh the page.
-2. Find **Kiosk Signage Server** in the store, open it and click **Install**.
+2. Find **Portal4U Server** in the store, open it and click **Install**.
    Home Assistant downloads it ready-made; nothing is built on your device.
 3. Open the add-on's **Configuration** tab, fill in the settings, click **Save**,
-   then **Start**. The **Log** tab should say `Kiosk server running on port 3000`.
+   then **Start**. The **Log** tab should say `Portal4U server running on port 3000`.
 4. Switch on **Start on boot**, **Watchdog** and **Show in sidebar**.
-5. Add your Google key. Open **Kiosk Signage** in the sidebar, go to
+5. Add your Google key. Open **Portal4U** in the sidebar, go to
    **Settings → Google key**, and either **upload** the `.json` key file or
    **paste** its text. The key stays on this Home Assistant.
 6. The same card shows the service account's email. In Google Drive, share your
@@ -49,14 +49,14 @@ this way is a separate add-on from the store one, with its own settings and data
 
 ## The web interface: the main control
 
-- **In Home Assistant:** open **Kiosk Signage** in the sidebar. It's for Home Assistant admins, who get
+- **In Home Assistant:** open **Portal4U** in the sidebar. It's for Home Assistant admins, who get
   full (Spongebob) access.
 - **In any browser:** go to `http://<address>:3000`, or click **Open web UI** on this add-on's page.
   People you made a user for sign in with their username and password; they don't need a Home
   Assistant account.
 
 On each screen's card: **See screen** shows a picture of what the screen shows right now, and
-**Restart** restarts the app (or the whole PC / TV box where it can). Windows Kiosk Browser PCs update
+**Restart** restarts the app (or the whole PC / TV box where it can). Windows Portal4U Kiosk PCs update
 themselves overnight from this add-on, which fetches their installer once from GitHub (0.13.0).
 
 ### Playlists and locations
@@ -66,13 +66,13 @@ A screen plays the one that fits how it is mounted, with nothing to assign, so
 every screen has to be in a location. They are listed under **Locations**. For
 a screen that should show something different, add an **extra playlist** there
 and choose it in the screen's **Edit** form. A landscape screen can also be set to
-**upside down**; that needs Kiosk Player 0.5.0 or newer on the TV.
+**upside down**; that needs Portal4U Player 0.5.0 or newer on the TV.
 
 ## Files, dates and Google Drive
 
 Each file can have a first and last day to show (Library → calendar button). Before the first day it
-waits in the library; after the last day it leaves Kiosk, every playlist and every screen, and waits under
-**Expired and removed**, where it can be restored. Kiosk never deletes anything from Google Drive.
+waits in the library; after the last day it leaves Portal4U, every playlist and every screen, and waits under
+**Expired and removed**, where it can be restored. Portal4U never deletes anything from Google Drive.
 
 ## Locations and working hours
 
@@ -87,7 +87,7 @@ They hear about screens that are offline for 5 minutes during working hours, and
 
 ## Adding TVs
 
-On each TV, open Kiosk Player and choose **Find my server automatically**. The TV then shows up on the
+On each TV, open Portal4U Player and choose **Find my server automatically**. The TV then shows up on the
 web interface's Screens page under **New screens waiting**; click **Add**. The TV must be on the same
 network as Home Assistant. If it can't find the server, type `http://<Home Assistant's IP address>:3000`
 instead (Settings → System → Network shows the IP address).
@@ -108,7 +108,7 @@ into the relay add-on's **Pairing code** option. Save and restart the add-on. Th
 for 10 minutes; the relay's status page then shows **Paired**. Relays that aren't paired keep working
 until you switch on **Only accept relays that have paired**.
 
-To see and control a site's screens in that site's own Home Assistant, add the **Kiosk Player**
+To see and control a site's screens in that site's own Home Assistant, add the **Portal4U Player**
 integration there (HACS custom repository `https://github.com/hybrid87sg/kiosk-player-ha`), with the
 same kind of code. Examples: <https://github.com/hybrid87sg/kiosk-player/blob/main/docs/ha-examples.md>.
 
@@ -124,14 +124,14 @@ add-on first, then the relays.
 To put the web page on the internet at its own https address (e.g. `https://kiosk.your-tailnet.ts.net`),
 with **Google sign-in only** there: switch on **Public dashboard**, give a **Tailscale auth key**
 (Tailscale admin console → Settings → Keys), restart the add-on, and follow **Settings → Public dashboard**
-in Kiosk Signage. Only the web page is reachable that way; never the screens, relays or files. Step by
+in Portal4U. Only the web page is reachable that way; never the screens, relays or files. Step by
 step: the "Public dashboard" section of the README, <https://github.com/hybrid87sg/kiosk-player>.
 
 ## Managing screens away from home
 
 Your phone needs a way into your home network. The simplest is the **Tailscale**
 add-on plus the Tailscale app on your phone. Then use the Home Assistant
-machine's Tailscale address in Kiosk Admin.
+machine's Tailscale address in Portal4U Admin.
 
 ## Playback copies
 
@@ -146,7 +146,7 @@ add-on uses ffmpeg to make:
 - optionally a **4K HEVC** copy (8-bit), only for a box with a 4K screen that
   says it can decode HEVC
 
-The original file in Google Drive is not changed. Kiosk Player tells the server
+The original file in Google Drive is not changed. Portal4U Player tells the server
 what it can decode, and downloads the copy that fits. An older player app gets
 the 1080p copy, or the original until that copy is ready.
 

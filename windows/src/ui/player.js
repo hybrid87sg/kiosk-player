@@ -1,4 +1,4 @@
-// What the Kiosk Browser shows when no customer is using the web page: setup, the
+// What the Portal4U Kiosk shows when no customer is using the web page: setup, the
 // pairing code, "getting ready", the signage playlist ("Touch to start"), a black
 // screen after hours, the bar under the web page, and the staff PIN pad and menu.
 // Plain text only (textContent), so nothing from the server can run as code here.
@@ -43,22 +43,22 @@ function renderSetup(problem = '') {
     if (!result.ok) error.textContent = result.error;
   };
   fill(screenEl, el('div', { class: 'panel' },
-    el('h1', {}, 'Kiosk Browser'),
-    el('p', {}, 'Connect this PC to your Kiosk server. It shows the web page and signage you choose on the Kiosk dashboard.'),
+    el('h1', { class: 'with-mark' }, mark(), 'Portal4U Kiosk'),
+    el('p', {}, 'Connect this PC to your Portal4U server. It shows the web page and signage you choose on the Portal4U dashboard.'),
     el('div', { class: 'row' },
       el('button', {
         class: 'big-btn primary', type: 'button',
         onclick: async (e) => {
           e.target.disabled = true;
-          fill(found, el('p', {}, 'Looking for the Kiosk server on this network…'));
+          fill(found, el('p', {}, 'Looking for the Portal4U server on this network…'));
           const list = await bridge.findServers().catch(() => []);
           e.target.disabled = false;
           fill(found, list.length
             ? list.map((s) => el('button', { class: 'big-btn', type: 'button', onclick: () => connect(s.url) },
-              s.role === 'relay' ? `${s.siteName || 'Relay'} (this site’s Home Assistant)` : `Main Kiosk server${s.siteName ? ` · ${s.siteName}` : ''}`))
-            : el('p', {}, 'No Kiosk server found on this network. Type its address instead.'));
+              s.role === 'relay' ? `${s.siteName || 'Relay'} (this site’s Home Assistant)` : `Main Portal4U server${s.siteName ? ` · ${s.siteName}` : ''}`))
+            : el('p', {}, 'No Portal4U server found on this network. Type its address instead.'));
         },
-      }, 'Find the Kiosk server')),
+      }, 'Find the Portal4U server')),
     found,
     el('div', { class: 'row' }, address,
       el('button', { class: 'big-btn', type: 'button', onclick: () => address.value.trim() && connect(address.value) }, 'Connect')),
@@ -69,9 +69,9 @@ function renderSetup(problem = '') {
 
 function renderPairing(s) {
   fill(screenEl, el('div', { class: 'panel' },
-    el('h1', {}, 'Add this kiosk on the Kiosk dashboard'),
+    el('h1', {}, 'Add this kiosk on the Portal4U dashboard'),
     el('div', { class: 'code' }, prettyCode(s.code)),
-    el('p', {}, 'Open the Kiosk web page: Screens → New screens waiting → Add (or type this code under Add a screen). Then give it its web address.'),
+    el('p', {}, 'Open the Portal4U web page: Screens → New screens waiting → Add (or type this code under Add a screen). Then give it its web address.'),
     s.problem ? el('div', { class: 'error' }, s.problem) : null,
     el('p', { class: 'meta' }, `Server: ${s.server || ''}`)));
 }
@@ -104,7 +104,7 @@ function renderReady(s) {
   const hint = s.mode === 'video' ? null
     : s.browser && s.browser.url
       ? el('div', { class: 'touch-hint' }, 'Touch the screen to start')
-      : el('div', { class: 'touch-hint' }, 'No web address yet: set one on the Kiosk dashboard');
+      : el('div', { class: 'touch-hint' }, 'No web address yet: set one on the Portal4U dashboard');
   fill(screenEl, stage, hint);
   playIndex = 0;
   playNext(stage, s.items || []);
@@ -191,7 +191,7 @@ function staffMenu() {
       el('button', { class: 'big-btn', type: 'button', onclick: act('reload') }, 'Check for new content now'),
       el('button', { class: 'big-btn', type: 'button', onclick: act('leave') }, 'Leave the kiosk for 15 minutes'),
       el('button', { class: 'big-btn danger', type: 'button', onclick: act('reset') }, 'Forget the server and pair again'),
-      el('button', { class: 'big-btn danger', type: 'button', onclick: act('quit') }, 'Quit Kiosk Browser')),
+      el('button', { class: 'big-btn danger', type: 'button', onclick: act('quit') }, 'Quit Portal4U Kiosk')),
     el('p', { class: 'meta' }, `Server: ${state.server || 'not connected'}`)));
 }
 
@@ -225,3 +225,18 @@ bridge.onStaff(async () => {
 });
 
 render();
+
+// The Portal4U symbol (0.14.0), drawn from its geometry (branding/portal4u-mark.svg).
+function mark() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 276 276');
+  svg.setAttribute('class', 'mark');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('fill', '#C8552F');
+  path.setAttribute('fill-rule', 'evenodd');
+  path.setAttribute('d', 'M0 0H276V276H75V238H238V38H38V276H0Z M75 75H202V203H113V238H75Z M96 139a42.5 42.5 0 1 0 85 0a42.5 42.5 0 1 0 -85 0Z');
+  svg.append(path);
+  return svg;
+}

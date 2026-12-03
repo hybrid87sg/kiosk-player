@@ -1,6 +1,6 @@
-# Home Assistant examples for Kiosk Player
+# Home Assistant examples for Portal4U Player
 
-These work on a **relay** site's Home Assistant with the **Kiosk Player** integration
+These work on a **relay** site's Home Assistant with the **Portal4U Player** integration
 (see *Adding another site* in the [README](../README.md)). Each screen is a Home Assistant
 device, named as on the main server. The examples use a screen called **Cafe wall** at a site
 called **Qoltured**; change the names to yours.
@@ -52,7 +52,7 @@ actions:
 
 ## Several screens at once
 
-The **Kiosk Player: Play playlist** action takes several screens. In the editor, pick them under
+The **Portal4U Player: Play playlist** action takes several screens. In the editor, pick them under
 **Screens**; in YAML they are device ids, which the editor fills in for you.
 
 ```yaml
@@ -92,14 +92,14 @@ conditions:
 actions:
   - action: notify.mobile_app_managers_phone
     data:
-      title: Kiosk
+      title: Portal4U
       message: "Cafe wall has been offline for 5 minutes."
 ```
 
 ## Tell me when this site loses the main server
 
 ```yaml
-alias: "Qoltured can't reach the main Kiosk server"
+alias: "Qoltured can't reach the main Portal4U server"
 triggers:
   - trigger: state
     entity_id: binary_sensor.qoltured_main_server_connected
@@ -108,7 +108,7 @@ triggers:
 actions:
   - action: notify.mobile_app_managers_phone
     data:
-      message: "Qoltured can't reach the main Kiosk server. Its screens keep playing what they have."
+      message: "Qoltured can't reach the main Portal4U server. Its screens keep playing what they have."
 ```
 
 ## A button on the counter: show the promo now

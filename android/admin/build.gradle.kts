@@ -1,4 +1,4 @@
-// Kiosk Admin: the phone app for managing content, playlists, players and people.
+// Portal4U Admin: the phone app for managing content, playlists, players and people.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -13,8 +13,8 @@ android {
         applicationId = "com.kiosk.admin"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "0.13.0"
+        versionCode = 14
+        versionName = "0.14.0"
     }
 
     // The shared test key (see keystore/README.md), so Google sign-in sees the

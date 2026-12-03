@@ -59,7 +59,7 @@ jobs:
           docker run -d --name kiosk -p 3000:3000 -v "$PWD/ha-data:/data" -v "$PWD/ha-config:/config" kiosk-addon
           for i in $(seq 1 30); do curl -sf localhost:3000/api/health && break; sleep 1; done
           curl -sf localhost:3000/api/config | grep '"sign_in":"password"'
-          curl -sf localhost:3000/ | grep "Kiosk Signage"
+          curl -sf localhost:3000/ | grep "Portal4U"
           docker logs kiosk
 
       - name: Check the public dashboard pieces (Tailscale inside the add-on)
@@ -159,7 +159,7 @@ jobs:
             --platform linux/amd64,linux/arm64 \
             --label "io.hass.type=addon" \
             --label "io.hass.version=${{ steps.version.outputs.version }}" \
-            --label "org.opencontainers.image.title=Kiosk Signage Server" \
+            --label "org.opencontainers.image.title=Portal4U Server" \
             --label "org.opencontainers.image.version=${{ steps.version.outputs.version }}" \
             -t "ghcr.io/hybrid87sg/kiosk-server:${{ steps.version.outputs.version }}" \
             -t "ghcr.io/hybrid87sg/kiosk-server:latest" \

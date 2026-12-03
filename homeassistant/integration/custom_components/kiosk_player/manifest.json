@@ -1,6 +1,6 @@
 {
   "domain": "kiosk_player",
-  "name": "Kiosk Player",
+  "name": "Portal4U Player",
   "codeowners": ["@hybrid87sg"],
   "config_flow": true,
   "documentation": "https://github.com/hybrid87sg/kiosk-player-ha",

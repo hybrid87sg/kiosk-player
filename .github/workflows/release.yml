@@ -1,7 +1,7 @@
 # Publishes a GitHub release with everything you need:
-#   KioskAdmin-for-phone-<version>.apk, KioskPlayer-for-TV-<version>.apk,
-#   kiosk_server-addon-<version>.zip and the Windows Kiosk Browser installer
-#   (KioskBrowser-Setup-<version>.exe). Every file name carries the release's version,
+#   Portal4U-Admin-for-phone-<version>.apk, Portal4U-Player-for-TV-<version>.apk,
+#   kiosk_server-addon-<version>.zip and the Windows Portal4U Kiosk installer
+#   (Portal4U-Kiosk-Setup-<version>.exe). Every file name carries the release's version,
 #   so a downloaded file shows which release it came from.
 #
 # How: Actions tab -> "Release" -> "Run workflow", type a version (e.g. 0.4.0).
@@ -59,30 +59,30 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           mkdir -p files
-          cp android/admin/build/outputs/apk/debug/admin-debug.apk "files/KioskAdmin-for-phone-$VERSION.apk"
-          cp android/player/build/outputs/apk/debug/player-debug.apk "files/KioskPlayer-for-TV-$VERSION.apk"
+          cp android/admin/build/outputs/apk/debug/admin-debug.apk "files/Portal4U-Admin-for-phone-$VERSION.apk"
+          cp android/player/build/outputs/apk/debug/player-debug.apk "files/Portal4U-Player-for-TV-$VERSION.apk"
           bash homeassistant/package-addon.sh
           cp homeassistant/dist/kiosk_server-addon.zip "files/kiosk_server-addon-$VERSION.zip"
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ inputs.version }}
-          name: Kiosk Signage v${{ inputs.version }}
+          name: Portal4U v${{ inputs.version }}
           target_commitish: ${{ github.sha }}
           prerelease: ${{ inputs.prerelease }}
           fail_on_unmatched_files: true
           files: |
-            files/KioskAdmin-for-phone-${{ inputs.version }}.apk
-            files/KioskPlayer-for-TV-${{ inputs.version }}.apk
+            files/Portal4U-Admin-for-phone-${{ inputs.version }}.apk
+            files/Portal4U-Player-for-TV-${{ inputs.version }}.apk
             files/kiosk_server-addon-${{ inputs.version }}.zip
           body: |
             ## Which file goes where
             | File | Goes on | What it is |
             |---|---|---|
-            | `KioskAdmin-for-phone-${{ inputs.version }}.apk` | Your Android phone | Kiosk Admin app |
-            | `KioskPlayer-for-TV-${{ inputs.version }}.apk` | Each Android TV box | Kiosk Player app |
-            | `KioskBrowser-Setup-${{ inputs.version }}.exe` | A Windows PC with a touch screen | Kiosk Browser: signage when idle, your web page on touch |
-            | `KioskBrowser-mac-test-${{ inputs.version }}-arm64.zip` (Apple Silicon) / `-x64.zip` (Intel) | A Mac, for testing | Kiosk Browser as a test build: not signed by Apple, doesn't update itself |
+            | `Portal4U-Admin-for-phone-${{ inputs.version }}.apk` | Your Android phone | Portal4U Admin app |
+            | `Portal4U-Player-for-TV-${{ inputs.version }}.apk` | Each Android TV box | Portal4U Player app |
+            | `Portal4U-Kiosk-Setup-${{ inputs.version }}.exe` | A Windows PC with a touch screen | Portal4U Kiosk: signage when idle, your web page on touch |
+            | `Portal4U-Kiosk-mac-test-${{ inputs.version }}-arm64.zip` (Apple Silicon) / `-x64.zip` (Intel) | A Mac, for testing | Portal4U Kiosk as a test build: not signed by Apple, doesn't update itself |
             | `kiosk_server-addon-${{ inputs.version }}.zip` | Home Assistant | The server, as an add-on, for installing by hand. The easy way is the add-on repository: https://github.com/hybrid87sg/kiosk-addons |
 
             Both apps have a **Demo mode** with sample data, so they can be tried
@@ -98,7 +98,7 @@ jobs:
     with:
       release_tag: v${{ inputs.version }}
 
-  # The Mac test build of Kiosk Browser (for trying it on a real Mac), added too.
+  # The Mac test build of Portal4U Kiosk (for trying it on a real Mac), added too.
   macos:
     needs: [publish]
     uses: ./.github/workflows/macos.yml

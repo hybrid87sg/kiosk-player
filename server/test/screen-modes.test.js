@@ -91,7 +91,7 @@ test('the dashboard knows which screens can be Web Kiosks, and what they have', 
   assert.deepEqual([v.touchscreen, v.webview_version], [false, '']);
 });
 
-test('a Windows Kiosk Browser is a Web Kiosk unless set to Video Kiosk', async (t) => {
+test('a Windows Portal4U Kiosk is a Web Kiosk unless set to Video Kiosk', async (t) => {
   const { call, boss } = await start(t);
   const pc = (await call('POST', '/api/player/register', { json: { kind: 'browser', app_version: '0.12.0' } })).body;
   const screen = (await call('POST', '/api/devices/claim', {

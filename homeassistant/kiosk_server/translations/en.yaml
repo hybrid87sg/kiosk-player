@@ -7,13 +7,13 @@ configuration:
     description: The name of this site, e.g. Head office or Orchard branch. It is shown on this site's relay page and on new TVs waiting to be added.
   main_server_url:
     name: Main server address (relay only)
-    description: The main Kiosk server's Tailscale address, e.g. 100.101.102.103:3000. Leave empty in main mode.
+    description: The main Portal4U server's Tailscale address, e.g. 100.101.102.103:3000. Leave empty in main mode.
   pairing_code:
     name: Pairing code (relay only)
     description: "Make it on the main server: Settings → Home Assistant Relays. It works once and for 10 minutes; after pairing it can stay here or be removed. Leave empty in main mode."
   public_dashboard:
     name: Public dashboard (main only)
-    description: "Puts the web dashboard on the internet at its own https address, with Google sign-in only, through Tailscale Funnel. Needs a Tailscale auth key below and Funnel allowed in your Tailscale settings. See Settings → Public dashboard in Kiosk Signage for the steps."
+    description: "Puts the web dashboard on the internet at its own https address, with Google sign-in only, through Tailscale Funnel. Needs a Tailscale auth key below and Funnel allowed in your Tailscale settings. See Settings → Public dashboard in Portal4U for the steps."
   public_hostname:
     name: Public dashboard name
     description: "This add-on's machine name in Tailscale, e.g. kiosk → https://kiosk.your-tailnet.ts.net. Lower case letters, digits and -."
@@ -25,7 +25,7 @@ configuration:
     description: The ID of the Signage folder, from its web address (drive.google.com/drive/folders/THIS-PART).
   service_account_file:
     name: Service account key file (optional)
-    description: Only if you copied the key file into this add-on's config folder (in addon_configs, the folder ending in _kiosk_server). The easier way is to leave this alone and add the key in Kiosk Signage, under Settings → Google key.
+    description: Only if you copied the key file into this add-on's config folder (in addon_configs, the folder ending in _kiosk_server). The easier way is to leave this alone and add the key in Portal4U, under Settings → Google key.
   cache_media:
     name: Keep a local copy of each file
     description: Each file is downloaded from Google Drive once, then sent to every TV from this machine. Uses disk space here.
@@ -39,4 +39,4 @@ configuration:
     name: Encoder threads
     description: How many processor cores one copy may use. Leave this at 1 on a Raspberry Pi so Home Assistant stays responsive.
 network:
-  3000/tcp: Kiosk server port
+  3000/tcp: Portal4U server port

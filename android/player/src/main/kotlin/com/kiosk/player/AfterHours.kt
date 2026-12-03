@@ -22,7 +22,7 @@ import android.os.PowerManager
  * themselves. At opening time an alarm wakes the device and opens the player
  * again; on a box, HDMI-CEC "one-touch play" turns the TV back on.
  *
- * Sleeping needs the one-time "Allow Kiosk Player to turn the screen off"
+ * Sleeping needs the one-time "Allow Portal4U Player to turn the screen off"
  * permission (Android calls it a device admin app, limited here to turning
  * the screen off). Without it, or where the TV ignores it, the screen stays black.
  */
@@ -65,7 +65,7 @@ object AfterHours {
             .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin(activity))
             .putExtra(
                 DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Lets Kiosk Player switch this screen off outside working hours, and back on at opening time.",
+                "Lets Portal4U Player switch this screen off outside working hours, and back on at opening time.",
             )
         return try {
             activity.startActivity(intent)

@@ -44,7 +44,7 @@ test('13: the Android app’s username and password sign-in is unchanged', async
   const { call, login, boss } = await startServer(t);
   const made = await call('POST', '/api/users', { token: boss, json: { username: 'patrick', role: 'system_manager', password: PASSWORD } });
   assert.equal(made.status, 201);
-  // Sign in, use the session, as Kiosk Admin does.
+  // Sign in, use the session, as Portal4U Admin does.
   const res = await login('patrick', PASSWORD);
   assert.equal(res.status, 200);
   const { token } = await res.json();

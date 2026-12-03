@@ -1,6 +1,6 @@
 # Test signing key
 
-`kiosk-debug.keystore` signs the **test builds** of Kiosk Admin and Kiosk Player
+`kiosk-debug.keystore` signs the **test builds** of Portal4U Admin and Portal4U Player
 (password `android`, alias `androiddebugkey`). It is committed on purpose so every
 build has the same fingerprint, which Google sign-in needs:
 

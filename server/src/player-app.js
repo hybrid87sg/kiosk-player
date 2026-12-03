@@ -1,4 +1,4 @@
-// The Kiosk Player TV app that comes with this server (0.11.0), so TVs can be
+// The Portal4U Player TV app that comes with this server (0.11.0), so TVs can be
 // updated from the dashboard instead of by hand. The release build puts
 // kiosk-player.apk and kiosk-player.json ({ "version": "0.11.0", "version_code": 10 })
 // in the add-on's player/ folder. Without them, updates just aren't offered.

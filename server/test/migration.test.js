@@ -1,4 +1,4 @@
-// Upgrading a real database made by Kiosk Signage 0.6.0 (test/fixtures/kiosk-0.6.0.db,
+// Upgrading a real database made by Portal4U 0.6.0 (test/fixtures/kiosk-0.6.0.db,
 // built with the released 0.6.0 code through its API; see kiosk-0.6.0.json for its tokens).
 // Nothing may be lost, and every existing sign-in and TV must keep working.
 const test = require('node:test');

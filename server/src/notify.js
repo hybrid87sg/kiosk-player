@@ -24,7 +24,7 @@ function createHomeAssistant({ baseUrl, token, supervisorUrl = null, fetchImpl =
 
   return {
     /**
-     * Where Kiosk Signage lives in Home Assistant's sidebar, for the link in a
+     * Where Portal4U lives in Home Assistant's sidebar, for the link in a
      * notification. The add-on's name there depends on how it was installed
      * ("local_kiosk_server" when copied in by hand, "<code>_kiosk_server" from
      * an add-on repository), so the Supervisor is asked once.

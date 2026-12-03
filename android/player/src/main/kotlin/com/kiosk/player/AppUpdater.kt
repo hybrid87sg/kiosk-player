@@ -24,7 +24,7 @@ import java.security.MessageDigest
 import kotlin.coroutines.coroutineContext
 
 /**
- * Updates Kiosk Player from its own server (0.11.0): the dashboard asks, the TV
+ * Updates Portal4U Player from its own server (0.11.0): the dashboard asks, the TV
  * downloads the app that came with the server, checks it's exactly that file,
  * and hands it to Android's installer.
  *
@@ -35,7 +35,7 @@ import kotlin.coroutines.coroutineContext
 object AppUpdater {
     private const val EXTRA_UPDATE_ID = "com.kiosk.player.UPDATE_ID"
 
-    /** "Install unknown apps" is allowed for Kiosk Player. */
+    /** "Install unknown apps" is allowed for Portal4U Player. */
     fun canInstall(context: Context): Boolean = context.packageManager.canRequestPackageInstalls()
 
     /** Downloads the app and checks its size and fingerprint. */
@@ -97,7 +97,7 @@ object AppUpdater {
         }
     }
 
-    /** Opens Android's "Install unknown apps" screen for Kiosk Player. False: this TV hides it ([ADB_COMMAND]). */
+    /** Opens Android's "Install unknown apps" screen for Portal4U Player. False: this TV hides it ([ADB_COMMAND]). */
     fun openPermissionScreen(activity: Activity): Boolean {
         val choices = listOf(
             Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${activity.packageName}")),

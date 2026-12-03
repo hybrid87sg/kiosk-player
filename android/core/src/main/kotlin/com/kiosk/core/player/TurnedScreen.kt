@@ -1,7 +1,7 @@
 package com.kiosk.core.player
 
 /**
- * Where things are on a screen that Kiosk Player turns itself (0.12.1).
+ * Where things are on a screen that Portal4U Player turns itself (0.12.1).
  *
  * A TV box sends a landscape picture; on a screen mounted on its side, the app turns
  * its picture by [degrees] (Mounting.rotationDegrees: 0, 90, 180 or 270), exactly as

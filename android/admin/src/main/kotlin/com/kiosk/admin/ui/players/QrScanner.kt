@@ -19,7 +19,7 @@ fun scanQrCode(context: Context, onResult: (String) -> Unit, onError: (String) -
         .addOnSuccessListener { barcode ->
             val text = barcode.rawValue.orEmpty()
             if (text.startsWith("kiosk-pair:", ignoreCase = true)) onResult(text)
-            else onError("That QR code isn't from Kiosk Player. Scan the code on the TV screen.")
+            else onError("That QR code isn't from Portal4U Player. Scan the code on the TV screen.")
         }
         .addOnFailureListener { e -> onError("The scanner couldn't start: ${e.message}. Try “Enter code instead”.") }
 }

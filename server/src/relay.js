@@ -1,7 +1,7 @@
 // "Relay" mode, for a Home Assistant at another site.
 //
 // The TVs at that site talk to this relay on their own network. The relay
-// passes their questions on to the main Kiosk server (over Tailscale) and
+// passes their questions on to the main Portal4U server (over Tailscale) and
 // keeps its own copy of each video and picture, so a file crosses the
 // internet once per site and then reaches every TV there over the fast local
 // network. Everything is managed on the main server; the relay has no
@@ -43,7 +43,7 @@ const MIME_BY_EXT = {
 
 /**
  * Tidies the main server's address as typed in the settings.
- * "100.101.102.103" becomes "http://100.101.102.103:3000": the Kiosk server
+ * "100.101.102.103" becomes "http://100.101.102.103:3000": the Portal4U server
  * listens on port 3000, so that is assumed when no port is given.
  * An https address, or one with its own port, is left alone.
  */
@@ -68,7 +68,7 @@ function whyUnreachable(err) {
   const code = (err && err.cause && err.cause.code) || (err && err.code) || '';
   const name = (err && err.name) || '';
   if (code === 'ECONNREFUSED') {
-    return 'The main site answered, but nothing is listening at that address and port. Check that the Kiosk add-on is running at the main site, and that the address ends in :3000.';
+    return 'The main site answered, but nothing is listening at that address and port. Check that the Portal4U add-on is running at the main site, and that the address ends in :3000.';
   }
   if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') {
     return 'That name can\'t be found from here. Use the main site\'s Tailscale address (100.x.x.x) instead of a name.';
@@ -140,7 +140,7 @@ function createRelay({ mainUrl, siteName, dataDir, pairingCode = '', log = conso
       reply = await fetch(`${main}/api/relay/v1/pair`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code, kind: 'proxy', client: { name: 'Kiosk relay add-on', version: VERSION } }),
+        body: JSON.stringify({ code, kind: 'proxy', client: { name: 'Portal4U relay add-on', version: VERSION } }),
         signal: AbortSignal.timeout(15_000),
       });
       body = await reply.json().catch(() => ({}));
@@ -236,7 +236,7 @@ function createRelay({ mainUrl, siteName, dataDir, pairingCode = '', log = conso
       const config = await reply.json();
       mainStatus = {
         reachable: reply.ok, version: config.version || null, site_name: config.site_name || null, checked_at: Date.now(),
-        reason: reply.ok ? null : `Something answered at that address, but it isn't a Kiosk server (it said ${reply.status}). Check the address and that it ends in :3000.`,
+        reason: reply.ok ? null : `Something answered at that address, but it isn't a Portal4U server (it said ${reply.status}). Check the address and that it ends in :3000.`,
       };
     } catch (err) {
       mainStatus = { reachable: false, version: null, error: err.message, reason: whyUnreachable(err), checked_at: Date.now() };
@@ -289,7 +289,7 @@ function createRelay({ mainUrl, siteName, dataDir, pairingCode = '', log = conso
       if (req.get('authorization')) headers.authorization = req.get('authorization');
       reply = await fetch(`${main}${req.path}`, { headers, signal: AbortSignal.timeout(15 * 60_000) });
     } catch (err) {
-      return res.status(502).json({ error: `Can't reach the main Kiosk server (${main})` });
+      return res.status(502).json({ error: `Can't reach the main Portal4U server (${main})` });
     }
     if (!reply.ok || !reply.body) return res.status(reply.status).type('application/json').send(await reply.text());
     res.status(200).type(APP_FILES[req.path]);
@@ -309,7 +309,7 @@ function createRelay({ mainUrl, siteName, dataDir, pairingCode = '', log = conso
     try {
       reply = await forward(req);
     } catch (err) {
-      return res.status(502).json({ error: `Can't reach the main Kiosk server (${main})` });
+      return res.status(502).json({ error: `Can't reach the main Portal4U server (${main})` });
     }
     const text = await reply.text();
     if (reply.ok && req.method === 'GET' && req.path === '/api/player/playlist') learnFiles(text);
@@ -388,7 +388,7 @@ function createRelay({ mainUrl, siteName, dataDir, pairingCode = '', log = conso
     const token = bearer(req);
     const ok = await tokenOk(token);
     if (ok === false) return res.status(401).json({ error: 'Unknown device' });
-    if (ok === null) return res.status(502).json({ error: `Can't reach the main Kiosk server (${main})` });
+    if (ok === null) return res.status(502).json({ error: `Can't reach the main Portal4U server (${main})` });
 
     // The original (/media/5) or a playback copy (/media/5?rendition=h264_1080): both are
     // asked of the main server exactly as the TV asked, and kept apart here.
@@ -412,7 +412,7 @@ function createRelay({ mainUrl, siteName, dataDir, pairingCode = '', log = conso
         headers: { authorization: req.get('authorization'), ...siteHeaders(), ...(range ? { range } : {}) },
       });
     } catch (err) {
-      return res.status(502).json({ error: `Can't reach the main Kiosk server (${main})` });
+      return res.status(502).json({ error: `Can't reach the main Portal4U server (${main})` });
     }
     res.status(reply.status);
     for (const name of ['content-type', 'content-length', 'content-range', 'accept-ranges']) {

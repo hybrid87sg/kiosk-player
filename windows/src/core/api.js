@@ -1,4 +1,4 @@
-// Talks to the Kiosk server (or this site's relay) the way a TV does: the same
+// Talks to the Portal4U server (or this site's relay) the way a TV does: the same
 // /api/player/* calls, with this PC's token. Errors become ApiError with the HTTP
 // status (null when the server couldn't be reached at all).
 
@@ -38,7 +38,7 @@ function createApi({ baseUrl, token = null, fetchImpl = fetch, timeoutMs = 15_00
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch {
-      throw new ApiError('Can’t reach the Kiosk server. Check the network and the server address.', null);
+      throw new ApiError('Can’t reach the Portal4U server. Check the network and the server address.', null);
     }
     let data = null;
     try { data = await res.json(); } catch { /* not JSON */ }

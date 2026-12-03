@@ -1,1 +1,1 @@
-"""Tests for the Kiosk Player integration."""
+"""Tests for the Portal4U Player integration."""

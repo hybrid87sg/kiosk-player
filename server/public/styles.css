@@ -1,4 +1,4 @@
-/* Kiosk Signage web interface: the showroom colours (0.11.3), in two themes.
+/* Portal4U web interface: the showroom colours (0.11.3), in two themes.
    Light: cream, ink and terracotta. Dark: warm brown. "Automatic" follows the
    computer's own setting. The theme is chosen in the side menu (theme.js sets
    data-theme on <html> before the page draws). The rest of this file only uses
@@ -17,7 +17,7 @@
   --card: #FFFFFF; --card2: #F7F2EB;
   --border: #E4DCCD; --border-strong: #DCD3C3;
   --ink: #29241E; --muted: #6F6557;
-  --primary: #B15836; --on-primary: #FFFFFF;          /* buttons; white on it 4.9:1 */
+  --brand: #C8552F; --primary: #B15836; --on-primary: #FFFFFF;          /* buttons; white on it 4.9:1 */
   --link: #A44E2E;                                    /* text links and labels, 5.4:1 */
   --primary-container: rgba(177, 88, 54, 0.10); --on-primary-container: #29241E;
   --accent: #A44E2E; --accent-container: #F7E6DC; --on-accent-container: #29241E;
@@ -39,7 +39,7 @@
   --card: #332D26; --card2: #3D352C;
   --border: #4A4138; --border-strong: #5A5046;
   --ink: #FBF8F4; --muted: #CFC5B6;
-  --primary: #D98A68; --on-primary: #29241E;
+  --brand: #C8552F; --primary: #D98A68; --on-primary: #29241E;
   --link: #E3A07F;
   --primary-container: rgba(217, 138, 104, 0.16); --on-primary-container: #FBF8F4;
   --accent: #E3A07F; --accent-container: rgba(217, 138, 104, 0.22); --on-accent-container: #FBF8F4;
@@ -60,7 +60,7 @@
     --card: #332D26; --card2: #3D352C;
     --border: #4A4138; --border-strong: #5A5046;
     --ink: #FBF8F4; --muted: #CFC5B6;
-    --primary: #D98A68; --on-primary: #29241E;
+    --brand: #C8552F; --primary: #D98A68; --on-primary: #29241E;
     --link: #E3A07F;
     --primary-container: rgba(217, 138, 104, 0.16); --on-primary-container: #FBF8F4;
     --accent: #E3A07F; --accent-container: rgba(217, 138, 104, 0.22); --on-accent-container: #FBF8F4;
@@ -341,3 +341,10 @@ input[type=password] {
 .theme-switch { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--border-strong); border-radius: 4px; margin-top: 8px; width: max-content; }
 .theme-switch button { min-height: 30px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
 .theme-switch button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+
+/* The Portal4U logo (0.14.0): the symbol in --brand, the lettering in the text colour. */
+.logo { display: inline-flex; color: var(--ink); line-height: 0; }
+.logo svg { display: block; width: auto; }
+.signin-logo { margin: 0 auto; line-height: 0; }
+.signin-logo .logo svg { max-width: min(320px, 80vw); height: auto; }
+.brand .logo-mark { flex: none; }

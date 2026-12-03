@@ -1,4 +1,4 @@
-// Starts a real Kiosk server for the integration tests, on a free port, with a fresh
+// Starts a real Portal4U server for the integration tests, on a free port, with a fresh
 // database and one superadmin. Prints {"port": …} on the first line, then keeps running
 // until its input closes (the test ends).
 const fs = require('node:fs');

@@ -31,7 +31,7 @@ import java.time.format.DateTimeFormatter
 
 // A file's dates. People pick the first and last day it shows (both optional),
 // in the phone's time zone, like on the web page: it starts at the beginning
-// of the first day, and leaves Kiosk at the start of the day after the last.
+// of the first day, and leaves Portal4U at the start of the day after the last.
 
 private val DAY = DateTimeFormatter.ofPattern("d MMM")
 
@@ -72,7 +72,7 @@ fun ScheduleDialog(
                 DateRow("Show from", first, onChange = { picking = "first" }, onClear = { first = null })
                 DateRow("Show until", last, onChange = { picking = "last" }, onClear = { last = null })
                 Text(
-                    if (valid) "Before the first day it waits in the library. After the last day it leaves Kiosk and every screen. Google Drive keeps it."
+                    if (valid) "Before the first day it waits in the library. After the last day it leaves Portal4U and every screen. Google Drive keeps it."
                     else "The last day must be on or after the first day.",
                     style = MaterialTheme.typography.bodySmall,
                     color = if (valid) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,

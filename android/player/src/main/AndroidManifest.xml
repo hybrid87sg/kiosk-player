@@ -67,7 +67,7 @@
             android:name=".WatchdogReceiver"
             android:exported="false" />
 
-        <!-- "Allow Kiosk Player to turn the screen off": for after hours (AfterHours.kt). -->
+        <!-- "Allow Portal4U Player to turn the screen off": for after hours (AfterHours.kt). -->
         <receiver
             android:name=".ScreenOffAdmin"
             android:exported="true"

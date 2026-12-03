@@ -32,7 +32,7 @@ import okio.BufferedSink
 import java.net.URLEncoder
 
 /**
- * Talks to the real Kiosk server at [serverUrl]. [token] is the saved sign-in
+ * Talks to the real Portal4U server at [serverUrl]. [token] is the saved sign-in
  * (or null); [onTokenChanged] is told when it changes so the app can save it.
  */
 class RemoteAdminRepository(
@@ -44,7 +44,7 @@ class RemoteAdminRepository(
 
     override val isDemo = false
 
-    /** Checks the address really is a Kiosk server, and how it wants people to sign in. */
+    /** Checks the address really is a Portal4U server, and how it wants people to sign in. */
     suspend fun serverConfig(): ServerConfig = apiCall { api.config() }
 
     override suspend fun signIn(username: String, password: String): Session {

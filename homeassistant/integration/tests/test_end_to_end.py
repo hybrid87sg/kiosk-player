@@ -2,7 +2,7 @@
 
 Numbers in the comments are the handover's (§9, Stage 5):
  1 Relay 001 pairing             6 Announcement control (not built: decision D4)  11 Credential revocation
- 2 Relay 002 pairing             7 Home Assistant automation → Kiosk action       12 Relay 003
+ 2 Relay 002 pairing             7 Home Assistant automation → Portal4U action       12 Relay 003
  3 Both relays at once           8 Main server outage                             13–15: server/test/boundaries.test.js
  4 Player ownership              9 Tailscale drop (one site's link cut)
  5 Playlist control             10 Relay restart and reconnection
@@ -140,7 +140,7 @@ async def test_relays_pair_and_work_side_by_side(hass, kiosk_server: KioskServer
 
     # 12: a third site needs no code change: same steps, and all three run together.
     third = await add_site(hass, kiosk_server, "Relay 003", tmp_path, sites)
-    kiosk3 = await add_tv(kiosk_server, third, "Kiosk 3")
+    kiosk3 = await add_tv(kiosk_server, third, "Portal4U 3")
     await wait_for(hass, lambda: kiosk3.id in third.entry.runtime_data.data)
     _, listing = await kiosk_server.call("GET", "/api/relays")
     assert sorted(r["name"] for r in listing["relays"] if r["connected"]) == ["Linsy", "Qoltured", "Relay 003"]

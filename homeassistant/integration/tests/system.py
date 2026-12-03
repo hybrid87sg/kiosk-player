@@ -1,12 +1,12 @@
 """Pieces for the full-system tests: relay add-ons, TVs, and a link that can be cut.
 
 Everything is real except Google Drive and the TVs' screens:
-- the main Kiosk server (kiosk_server.js, see conftest.py),
+- the main Portal4U server (kiosk_server.js, see conftest.py),
 - each site's relay add-on: `node server/src/index.js` in relay mode, its own process,
 - each site's Home Assistant integration (in the test's Home Assistant),
 - each site's "Tailscale": a small TCP link (CutLink) between that site and the main server,
   which the test can cut and restore, as when a site's internet or Tailscale drops,
-- TVs: HTTP clients doing what the Kiosk Player app does, through their site's relay.
+- TVs: HTTP clients doing what the Portal4U Player app does, through their site's relay.
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ class CutLink:
 
 
 class RelayAddon:
-    """The Kiosk add-on in relay mode, as its own process, like on a site's Home Assistant."""
+    """The Portal4U add-on in relay mode, as its own process, like on a site's Home Assistant."""
 
     def __init__(self, site: str, main_url: str, data_dir: str) -> None:
         self.site = site
@@ -140,7 +140,7 @@ class RelayAddon:
 
 
 class Tv:
-    """A TV running Kiosk Player, talking to its site's relay (or straight to the main server)."""
+    """A TV running Portal4U Player, talking to its site's relay (or straight to the main server)."""
 
     def __init__(self, base_url: str) -> None:
         self.base_url = base_url

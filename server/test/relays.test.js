@@ -187,7 +187,7 @@ test('ownership: a relay only sees its own screens; three relays at once', async
   }
   // A TV registers through each relay's add-on, and is added.
   const tvs = {};
-  for (const [relayName, tvName] of [['Qoltured', 'Cafe wall'], ['Linsy', 'Counter'], ['Relay 003', 'Kiosk 3']]) {
+  for (const [relayName, tvName] of [['Qoltured', 'Cafe wall'], ['Linsy', 'Counter'], ['Relay 003', 'Portal4U 3']]) {
     const { tv, headers } = await tvVia(relays[relayName].proxy);
     const claimed = await (await call('POST', '/api/devices/claim', { token: boss, json: { code: tv.pairing_code, name: tvName, location: relayName } })).json();
     assert.deepEqual(claimed.relay, { id: relays[relayName].id, name: relayName, status: 'active' });
@@ -197,7 +197,7 @@ test('ownership: a relay only sees its own screens; three relays at once', async
   const players = async (name) => (await (await call('GET', '/api/relay/v1/players', { token: relays[name].control })).json());
   assert.deepEqual((await players('Qoltured')).map((p) => p.name), ['Cafe wall']);
   assert.deepEqual((await players('Linsy')).map((p) => p.name), ['Counter']);
-  assert.deepEqual((await players('Relay 003')).map((p) => p.name), ['Kiosk 3']);
+  assert.deepEqual((await players('Relay 003')).map((p) => p.name), ['Portal4U 3']);
   // Another relay's screen doesn't exist, as far as a relay can tell.
   assert.equal((await call('GET', `/api/relay/v1/players/${tvs['Counter'].id}`, { token: relays.Qoltured.control })).status, 404);
   const own = await (await call('GET', `/api/relay/v1/players/${tvs['Cafe wall'].id}`, { token: relays.Qoltured.control })).json();

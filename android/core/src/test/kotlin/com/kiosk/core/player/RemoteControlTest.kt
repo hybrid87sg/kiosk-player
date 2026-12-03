@@ -50,9 +50,9 @@ class RemoteControlTest {
 
     @Test fun saysWhyThereIsNoPicture() = runTest {
         server.enqueue(MockResponse().setBody("""{"ok":true}"""))
-        repo.sendScreenshot("s2", null, "Kiosk Player isn't on screen right now.")
+        repo.sendScreenshot("s2", null, "Portal4U Player isn't on screen right now.")
         val body = server.takeRequest().body.readUtf8()
-        assertTrue(body, body.contains("\"error\":\"Kiosk Player isn't on screen right now.\""))
+        assertTrue(body, body.contains("\"error\":\"Portal4U Player isn't on screen right now.\""))
         assertTrue(body, !body.contains("jpeg"))
     }
 

@@ -1,4 +1,4 @@
-# Tests for the Kiosk Player Home Assistant integration (run from this folder: pytest).
+# Tests for the Portal4U Player Home Assistant integration (run from this folder: pytest).
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"

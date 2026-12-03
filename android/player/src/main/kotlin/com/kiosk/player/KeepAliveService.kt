@@ -29,12 +29,12 @@ class KeepAliveService : Service() {
             val manager = getSystemService(NotificationManager::class.java)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 manager.createNotificationChannel(
-                    NotificationChannel(CHANNEL, "Kiosk Player running", NotificationManager.IMPORTANCE_LOW),
+                    NotificationChannel(CHANNEL, "Portal4U Player running", NotificationManager.IMPORTANCE_LOW),
                 )
             }
             val notification = NotificationCompat.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentTitle("Kiosk Player")
+                .setContentTitle("Portal4U Player")
                 .setContentText("Showing this screen's playlist")
                 .setOngoing(true)
                 .setSilent(true)

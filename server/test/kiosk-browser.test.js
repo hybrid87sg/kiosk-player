@@ -1,4 +1,4 @@
-// 0.10.0: Windows "Kiosk Browser" screens. They pair like TVs (kind "browser"), play their
+// 0.10.0: Windows "Portal4U Kiosk" screens. They pair like TVs (kind "browser"), play their
 // playlist when idle, and show a web page on touch; the page and its rules come from here.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -33,7 +33,7 @@ async function start(t) {
   return { call, boss };
 }
 
-test('a Kiosk Browser pairs like a TV and gets its web page, idle time, allowed sites and PIN', async (t) => {
+test('a Portal4U Kiosk pairs like a TV and gets its web page, idle time, allowed sites and PIN', async (t) => {
   const { call, boss } = await start(t);
   const pc = await (await call('POST', '/api/player/register', { json: { kind: 'browser', app_version: '0.10.0', model: 'Front desk PC' } })).json();
   const tv = await (await call('POST', '/api/player/register', { json: { app_version: '0.9.2' } })).json();

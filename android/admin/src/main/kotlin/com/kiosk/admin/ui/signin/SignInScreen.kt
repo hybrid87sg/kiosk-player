@@ -2,13 +2,14 @@ package com.kiosk.admin.ui.signin
 
 import androidx.compose.runtime.remember
 import com.kiosk.admin.ui.common.PasswordField
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.res.painterResource
+import com.kiosk.admin.R
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,12 +17,10 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -78,11 +77,11 @@ fun SignInScreen(app: KioskAdminApplication) {
                 val config = repo.serverConfig()
                 if (config.role == "relay") {
                     throw ApiException(
-                        "This is the relay for ${config.siteName ?: "another site"}. Sign in with the main Kiosk server's address instead.",
+                        "This is the relay for ${config.siteName ?: "another site"}. Sign in with the main Portal4U server's address instead.",
                     )
                 }
                 if (config.signIn != "password") {
-                    throw ApiException("This server is older than this app. Update the Kiosk add-on to 0.6.0 or newer, then sign in again.")
+                    throw ApiException("This server is older than this app. Update the Portal4U add-on to 0.6.0 or newer, then sign in again.")
                 }
                 val session = repo.signIn(username, password)
                 password = ""
@@ -106,13 +105,9 @@ fun SignInScreen(app: KioskAdminApplication) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(
-                    Modifier.size(76.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(22.dp)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Outlined.Tv, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(38.dp))
-                }
-                Text("Kiosk Admin", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                // The Portal4U symbol (0.14.0).
+                Image(painterResource(R.drawable.portal4u_mark), contentDescription = null, modifier = Modifier.size(64.dp))
+                Text("Portal4U Admin", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "Choose what plays on every screen, from your phone.",
                     style = MaterialTheme.typography.bodyLarge,
@@ -156,7 +151,7 @@ fun SignInScreen(app: KioskAdminApplication) {
                         else Text("Sign in")
                     }
                     Text(
-                        "Whoever runs Kiosk makes your username and password, on the Users page.",
+                        "Whoever runs Portal4U makes your username and password, on the Users page.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -10,7 +10,7 @@ import android.os.Looper
 import android.provider.Settings
 
 /**
- * Brings Kiosk Player back to the front when someone leaves it (Home button,
+ * Brings Portal4U Player back to the front when someone leaves it (Home button,
  * another app), so the screen never stays on the TV menu.
  *
  * Android only lets an app open itself from the background if it has the

@@ -1,4 +1,4 @@
-// The Kiosk Browser's brain, without any window: the same steps as the TV app.
+// The Portal4U Kiosk's brain, without any window: the same steps as the TV app.
 //
 //   setup      no server yet: find one on the network, or type its address
 //   pairing    shows a code until someone adds this PC on the dashboard
@@ -76,7 +76,7 @@ function createController({ store, dataDir, appVersion, model = null, fetchImpl 
     if (!base) throw new ApiError('That doesn’t look like a server address');
     const probe = createApi({ baseUrl: base, fetchImpl });
     const config = await probe.config();
-    if (config.kind !== 'kiosk-signage') throw new ApiError('That address isn’t a Kiosk server');
+    if (config.kind !== 'kiosk-signage') throw new ApiError('That address isn’t a Portal4U server');
     if (store.get('serverUrl') !== base) {
       store.set('token', null);
       store.set('playlist', null);
@@ -95,7 +95,7 @@ function createController({ store, dataDir, appVersion, model = null, fetchImpl 
     }
     api = createApi({ baseUrl: base, token: store.get('token') || null, fetchImpl });
     sync = createSync({ baseUrl: base, mediaDir: path.join(dataDir, 'media'), getToken: () => api.token, fetchImpl });
-    run(myRun).catch((err) => log(`Kiosk Browser stopped unexpectedly: ${err.stack || err}`));
+    run(myRun).catch((err) => log(`Portal4U Kiosk stopped unexpectedly: ${err.stack || err}`));
   }
 
   async function waitUntilPaired(myRun) {
@@ -162,7 +162,7 @@ function createController({ store, dataDir, appVersion, model = null, fetchImpl 
         const text = err instanceof DownloadError
           ? (/free space/.test(err.message) ? 'Not enough free space, retrying…' : `Download problem, retrying… (${err.message})`)
           : (err instanceof ApiError ? 'Offline · showing saved content' : `Something went wrong, retrying… (${err.message})`);
-        if (!(err instanceof ApiError || err instanceof DownloadError)) log(`Kiosk Browser: ${err.stack || err}`);
+        if (!(err instanceof ApiError || err instanceof DownloadError)) log(`Portal4U Kiosk: ${err.stack || err}`);
         if (state.phase === 'ready') set({ ...state, badge: text });
         else if (state.phase === 'preparing') set({ ...state, detail: text });
         else set({ phase: 'pairing', code: null, problem: err.message, server: store.get('serverUrl') });

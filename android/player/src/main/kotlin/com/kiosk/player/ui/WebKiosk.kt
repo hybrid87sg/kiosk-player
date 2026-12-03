@@ -68,7 +68,7 @@ import kotlinx.coroutines.delay
 // dashboard); downloads, pop-up windows, files, the camera, microphone and location are
 // refused. After the idle time untouched, or on Start over, everything the customer did
 // (cookies, logins, storage, cache, history, form data) is wiped. The same rules as the
-// Windows Kiosk Browser (windows/src/main.js).
+// Windows Portal4U Kiosk (windows/src/main.js).
 
 /** "Touch the screen to start", over the playlist. A tap anywhere but the staff corner opens the page. */
 @Composable

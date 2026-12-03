@@ -91,7 +91,7 @@ function createPublicAccess({
 
   async function logIn() {
     if (!authKey) {
-      set({ state: 'needs_key', message: 'Add a Tailscale auth key in the Kiosk add-on’s Configuration tab (Public dashboard), then restart the add-on.' });
+      set({ state: 'needs_key', message: 'Add a Tailscale auth key in the Portal4U add-on’s Configuration tab (Public dashboard), then restart the add-on.' });
       return false;
     }
     const keyFile = path.join(stateDir, `.authkey-${process.pid}`);
@@ -117,14 +117,14 @@ function createPublicAccess({
       return;
     }
     if (/funnel/i.test(res.out) && /not (enabled|allowed)|enable/i.test(res.out)) {
-      set({ state: 'funnel_not_allowed', message: 'Funnel isn’t allowed for this machine yet. Open the link (as the Tailscale account owner) to allow it; Kiosk tries again every minute.', link });
+      set({ state: 'funnel_not_allowed', message: 'Funnel isn’t allowed for this machine yet. Open the link (as the Tailscale account owner) to allow it; Portal4U tries again every minute.', link });
       return;
     }
     if (/https|certificate|serve/i.test(res.out) && link) {
-      set({ state: 'https_not_enabled', message: 'HTTPS certificates aren’t turned on in your tailnet yet. Open the link to turn them on; Kiosk tries again every minute.', link });
+      set({ state: 'https_not_enabled', message: 'HTTPS certificates aren’t turned on in your tailnet yet. Open the link to turn them on; Portal4U tries again every minute.', link });
       return;
     }
-    set({ state: 'error', message: 'Tailscale couldn’t turn on Funnel. Kiosk tries again every minute; see the add-on’s Log tab.' });
+    set({ state: 'error', message: 'Tailscale couldn’t turn on Funnel. Portal4U tries again every minute; see the add-on’s Log tab.' });
     log(`Public dashboard: tailscale funnel said: ${res.out.replace(/tskey-[\w-]+/g, 'tskey-…').slice(0, 300)}`);
   }
 

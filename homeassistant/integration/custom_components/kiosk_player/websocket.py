@@ -1,4 +1,4 @@
-"""The live connection to the Kiosk server (/api/relay/v1/ws).
+"""The live connection to the Portal4U server (/api/relay/v1/ws).
 
 It stays open while the integration runs. The server sends news about this relay's
 screens as it happens; this side answers "ping" with "pong". When the connection
@@ -65,12 +65,12 @@ class KioskSocket:
             except aiohttp.WSServerHandshakeError as err:
                 if err.status in (401, 403):
                     self._set_connected(False)
-                    _LOGGER.warning("The Kiosk server refused this relay's credential (%s)", err.status)
+                    _LOGGER.warning("The Portal4U server refused this relay's credential (%s)", err.status)
                     self._on_auth_failed(str(err.status))
                     return
-                _LOGGER.debug("Kiosk live connection refused: %s", err.status)
+                _LOGGER.debug("Portal4U live connection refused: %s", err.status)
             except (aiohttp.ClientError, TimeoutError, OSError) as err:
-                _LOGGER.debug("Kiosk live connection lost: %s", err)
+                _LOGGER.debug("Portal4U live connection lost: %s", err)
             finally:
                 self._ws = None
             self._set_connected(False)

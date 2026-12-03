@@ -57,9 +57,9 @@ object RemoteRestart {
         }
         val problem = when {
             request.kind == "device" && !canRebootDevice(context) ->
-                "Android doesn't let Kiosk Player restart this box (it isn't the box's device owner)."
+                "Android doesn't let Portal4U Player restart this box (it isn't the box's device owner)."
             request.kind != "device" && !canReopen(context) ->
-                "Kiosk Player couldn't reopen itself: in its Settings, switch on “Come back to the front automatically”, or make it the home screen."
+                "Portal4U Player couldn't reopen itself: in its Settings, switch on “Come back to the front automatically”, or make it the home screen."
             else -> null
         }
         if (problem != null) return JobReport(request.id, "failed", error = problem).also { failed = it }

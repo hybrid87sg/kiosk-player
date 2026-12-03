@@ -231,7 +231,7 @@ private fun AddUserForm(onAdd: (String, Role, String) -> Unit, onCancel: () -> U
         )
         PasswordField(
             value = password, onValueChange = { password = it }, label = "Password",
-            supportingText = "At least 8 characters. Kiosk can't show it again, so note it down for them.",
+            supportingText = "At least 8 characters. Portal4U can't show it again, so note it down for them.",
         )
         Text("Role", style = MaterialTheme.typography.labelLarge)
         Role.entries.forEach { r ->

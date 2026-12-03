@@ -1,4 +1,4 @@
-"""A small client for the Kiosk server's relay API (/api/relay/v1)."""
+"""A small client for the Portal4U server's relay API (/api/relay/v1)."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ TIMEOUT = aiohttp.ClientTimeout(total=15)
 
 
 class KioskError(Exception):
-    """Something went wrong talking to the Kiosk server."""
+    """Something went wrong talking to the Portal4U server."""
 
 
 class KioskConnectionError(KioskError):
-    """The Kiosk server couldn't be reached."""
+    """The Portal4U server couldn't be reached."""
 
 
 class KioskAuthError(KioskError):
@@ -61,11 +61,11 @@ async def _error_text(response: aiohttp.ClientResponse) -> str:
             return body["error"]
     except (aiohttp.ContentTypeError, ValueError):
         pass
-    return f"The Kiosk server answered {response.status}"
+    return f"The Portal4U server answered {response.status}"
 
 
 class KioskApi:
-    """Talks to one main Kiosk server as one relay."""
+    """Talks to one main Portal4U server as one relay."""
 
     def __init__(self, session: aiohttp.ClientSession, url: str, credential: str) -> None:
         self.session = session

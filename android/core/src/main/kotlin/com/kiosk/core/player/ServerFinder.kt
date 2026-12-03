@@ -13,7 +13,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.util.concurrent.TimeUnit
 
-/** A Kiosk server found on the network: the main one, or a relay for one site. */
+/** A Portal4U server found on the network: the main one, or a relay for one site. */
 data class FoundServer(
     val url: String,
     val serverId: String,
@@ -22,12 +22,12 @@ data class FoundServer(
 )
 
 /**
- * Finds Kiosk servers on the TV's home network, so nobody has to type an address.
+ * Finds Portal4U servers on the TV's home network, so nobody has to type an address.
  *
  * It "knocks" on every address in the TV's own network (e.g. 192.168.1.1 to
- * 192.168.1.254), asking each one "are you a Kiosk server?" on port 3000.
+ * 192.168.1.254), asking each one "are you a Portal4U server?" on port 3000.
  * Most addresses don't answer at all; the few that do are asked for
- * /api/config, and a Kiosk server says kind = "kiosk-signage". Many knocks
+ * /api/config, and a Portal4U server says kind = "kiosk-signage". Many knocks
  * happen at once, so a whole network takes a few seconds.
  */
 class ServerFinder(
@@ -58,7 +58,7 @@ class ServerFinder(
             .sortedWith(compareBy({ it.role == "relay" }, { it.siteName.orEmpty() }))
     }
 
-    /** Asks one address whether it's a Kiosk server. */
+    /** Asks one address whether it's a Portal4U server. */
     suspend fun ask(url: String): FoundServer? = withContext(Dispatchers.IO) {
         runCatching {
             client.newCall(Request.Builder().url("${url}api/config").build()).execute().use { reply ->

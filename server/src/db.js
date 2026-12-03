@@ -134,7 +134,7 @@ function openDatabase(dataDir) {
   addColumnIfMissing(db, 'playlist_items', 'end_at', 'INTEGER');
   addColumnIfMissing(db, 'devices', 'model', 'TEXT'); // e.g. "Xiaomi MIBOX4", shown while waiting to be added
   addColumnIfMissing(db, 'devices', 'site', 'TEXT'); // which site (Home Assistant) the TV is at
-  // File expiry, and files taken out of Kiosk (expired or removed). The row is
+  // File expiry, and files taken out of Portal4U (expired or removed). The row is
   // kept, so the next Drive sync doesn't bring the file back; Drive is untouched.
   addColumnIfMissing(db, 'media', 'expires_at', 'INTEGER'); // unix ms; empty = never expires
   addColumnIfMissing(db, 'media', 'removed_at', 'INTEGER'); // unix ms; empty = in the library
@@ -160,8 +160,8 @@ function openDatabase(dataDir) {
   // stand, where Android itself runs in portrait). It plays portrait playlists, and the TV is
   // told not to turn anything. Kept beside "orientation" so existing apps keep working.
   addColumnIfMissing(db, 'devices', 'upright', 'INTEGER');
-  // 0.10.0: a Windows "Kiosk Browser" (kind 'browser'): shows signage when idle and a web page on touch.
-  addColumnIfMissing(db, 'devices', 'kind', 'TEXT'); // null = a TV running Kiosk Player
+  // 0.10.0: a Windows "Portal4U Kiosk" (kind 'browser'): shows signage when idle and a web page on touch.
+  addColumnIfMissing(db, 'devices', 'kind', 'TEXT'); // null = a TV running Portal4U Player
   addColumnIfMissing(db, 'devices', 'kiosk_url', 'TEXT'); // the page customers use
   addColumnIfMissing(db, 'devices', 'kiosk_idle_seconds', 'INTEGER'); // back to signage after this long untouched
   addColumnIfMissing(db, 'devices', 'kiosk_allowed_hosts', 'TEXT'); // JSON: other websites customers may open
@@ -169,7 +169,7 @@ function openDatabase(dataDir) {
   addColumnIfMissing(db, 'devices', 'kiosk_pin_salt', 'TEXT');
   // 0.12.0: what the screen does: 'video' (Video Kiosk: plays its playlist, touches ignored) or
   // 'web' (Web Kiosk: plays its playlist, a touch opens the web page). Empty = the kind's own
-  // default: Video Kiosk for an Android screen, Web Kiosk for a Windows Kiosk Browser.
+  // default: Video Kiosk for an Android screen, Web Kiosk for a Windows Portal4U Kiosk.
   addColumnIfMissing(db, 'devices', 'screen_mode', 'TEXT');
   // 0.12.0: what an Android screen says about itself, for Web Kiosk warnings on the dashboard.
   addColumnIfMissing(db, 'devices', 'touchscreen', 'INTEGER'); // 1 = has a touchscreen
@@ -236,7 +236,7 @@ function openDatabase(dataDir) {
   addColumnIfMissing(db, 'devices', 'shot_at', 'INTEGER');
   addColumnIfMissing(db, 'devices', 'shot_taken_at', 'INTEGER');
   addColumnIfMissing(db, 'devices', 'update_when', 'TEXT'); // Windows: 'now', or 'closed' (overnight, by itself)
-  addColumnIfMissing(db, 'devices', 'platform', 'TEXT'); // a Kiosk Browser's system: 'win32', or 'darwin' (Mac test build)
+  addColumnIfMissing(db, 'devices', 'platform', 'TEXT'); // a Portal4U Kiosk's system: 'win32', or 'darwin' (Mac test build)
 
   // ---------- Relays: the Home Assistants at other sites (added in 0.7.0) ----------
   // All new tables, so existing data is untouched. SCHEMA_VERSION must stay as it is:
