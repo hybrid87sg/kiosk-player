@@ -36,6 +36,17 @@ that fits. On a slow Home Assistant machine (a Raspberry Pi), turn **Make playba
 
 ---
 
+> **New name (0.14.0):** Kiosk Signage is now **Portal4U**. The apps are **Portal4U Player** (TVs),
+> **Portal4U Admin** (phone) and **Portal4U Kiosk** (Windows, and the Mac test build). Only the names you see
+> changed: everything already set up keeps working and keeps updating, with no re-pairing. Behind the scenes
+> the old internal names stay (for example the Android package `com.kiosk.player`, the add-on's `kiosk_server`,
+> and the Windows program file `Kiosk Browser.exe`), because changing those would make TVs and PCs treat the
+> new version as a different app.
+>
+> **Logo:** the light and dark Portal4U logos, the symbol on its own and the app icon are in
+> [`branding/`](branding/), as SVG (sharp at any size) and PNG. The original artwork is in `branding/source/`.
+> The symbol's terracotta is `#C8552F`; the lettering uses the app's brown `#29241E` (light) or cream `#FBF8F4` (dark).
+
 ## Setup guide
 
 Allow about an hour the first time. You need:

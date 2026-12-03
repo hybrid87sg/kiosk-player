@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Portal4U symbol (branding/portal4u-mark.svg), for use inside the app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="276"
+    android:viewportHeight="276">
+    <path android:fillColor="#FFC8552F" android:fillType="evenOdd" android:pathData="M0,0H276V276H75V238H238V38H38V276H0Z M75,75H202V203H113V238H75Z M96,139a42.5,42.5 0,1 0,85 0a42.5,42.5 0,1 0,-85 0Z" />
+</vector>

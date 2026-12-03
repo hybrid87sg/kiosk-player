@@ -77,3 +77,7 @@ button { font: inherit; }
 .menu .big-btn { width: 100%; }
 .big-btn.danger { border-color: var(--danger); color: var(--danger); }
 .meta { color: var(--muted); font-size: 16px; }
+
+/* The Portal4U symbol beside the name on the setup screen (0.14.0). */
+.with-mark { display: inline-flex; align-items: center; gap: 0.45em; }
+.with-mark .mark { width: 1.1em; height: 1.1em; flex: none; }

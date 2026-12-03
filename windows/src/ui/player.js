@@ -43,7 +43,7 @@ function renderSetup(problem = '') {
     if (!result.ok) error.textContent = result.error;
   };
   fill(screenEl, el('div', { class: 'panel' },
-    el('h1', {}, 'Portal4U Kiosk'),
+    el('h1', { class: 'with-mark' }, mark(), 'Portal4U Kiosk'),
     el('p', {}, 'Connect this PC to your Portal4U server. It shows the web page and signage you choose on the Portal4U dashboard.'),
     el('div', { class: 'row' },
       el('button', {
@@ -225,3 +225,18 @@ bridge.onStaff(async () => {
 });
 
 render();
+
+// The Portal4U symbol (0.14.0), drawn from its geometry (branding/portal4u-mark.svg).
+function mark() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 276 276');
+  svg.setAttribute('class', 'mark');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('fill', '#C8552F');
+  path.setAttribute('fill-rule', 'evenodd');
+  path.setAttribute('d', 'M0 0H276V276H75V238H238V38H38V276H0Z M75 75H202V203H113V238H75Z M96 139a42.5 42.5 0 1 0 85 0a42.5 42.5 0 1 0 -85 0Z');
+  svg.append(path);
+  return svg;
+}

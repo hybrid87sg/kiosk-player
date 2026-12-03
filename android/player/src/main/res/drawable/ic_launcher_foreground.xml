@@ -1,20 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A TV screen outline on the teal background. -->
+<!-- The Portal4U symbol (branding/portal4u-mark.svg) on the dark brown icon background. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4"
-        android:strokeLineJoin="round"
-        android:pathData="M36,40h36a3,3 0,0 1,3 3v20a3,3 0,0 1,-3 3h-36a3,3 0,0 1,-3 -3v-20a3,3 0,0 1,3 -3z" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:pathData="M46,74h16M54,66v8" />
+    <group android:translateX="31" android:translateY="31" android:scaleX="0.1667" android:scaleY="0.1667">
+        <path android:fillColor="#FFC8552F" android:fillType="evenOdd" android:pathData="M0,0H276V276H75V238H238V38H38V276H0Z M75,75H202V203H113V238H75Z M96,139a42.5,42.5 0,1 0,85 0a42.5,42.5 0,1 0,-85 0Z" />
+    </group>
 </vector>

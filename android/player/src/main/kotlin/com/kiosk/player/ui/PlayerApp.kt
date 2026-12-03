@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material3.Typography
+import androidx.compose.ui.res.painterResource
 import com.kiosk.player.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -228,7 +229,11 @@ private fun SetupScreen(typeAddress: Boolean, onFind: () -> Unit, onDemo: () -> 
         verticalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Portal4U Player", fontSize = 48.sp, fontFamily = Headline, color = Cream)
+        // The Portal4U symbol beside the name (0.14.0).
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            Image(painterResource(R.drawable.portal4u_mark), contentDescription = null, modifier = Modifier.size(56.dp))
+            Text("Portal4U Player", fontSize = 48.sp, fontFamily = Headline, color = Cream)
+        }
         if (!showServer) {
             Text("How should this screen get its content?", fontSize = 24.sp, color = Muted)
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
