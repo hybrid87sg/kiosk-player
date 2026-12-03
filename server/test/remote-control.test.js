@@ -193,8 +193,8 @@ test('the Windows installer is fetched from the GitHub release and checked again
     asked.push(url);
     if (url.includes('/releases/tags/v0.13.0')) {
       return new Response(JSON.stringify({ assets: [
-        { name: 'KioskPlayer-for-TV-0.13.0.apk', size: 1, digest: 'sha256:00', browser_download_url: 'https://x/apk' },
-        { name: 'KioskBrowser-Setup-0.13.0.exe', size: bytes.length, digest: `sha256:${sha}`, browser_download_url: 'https://x/exe' },
+        { name: 'Portal4U-Player-for-TV-0.13.0.apk', size: 1, digest: 'sha256:00', browser_download_url: 'https://x/apk' },
+        { name: 'Portal4U-Kiosk-Setup-0.13.0.exe', size: bytes.length, digest: `sha256:${sha}`, browser_download_url: 'https://x/exe' },
       ] }), { status: 200 });
     }
     if (url === 'https://x/exe') return new Response(served, { status: 200 });

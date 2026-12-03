@@ -6,7 +6,7 @@
 //   listFolder()                    -> [file]      files in the signage Drive folder
 //   uploadFile(stream, name, mime)  -> file        saves a new file into the folder
 //   downloadStream(fileId, range)   -> { status, headers, stream }
-//   deleteFile(fileId)                             moves a file to Drive's trash (only used to clean up a failed upload; Kiosk never deletes library files from Drive)
+//   deleteFile(fileId)                             moves a file to Drive's trash (only used to clean up a failed upload; Portal4U never deletes library files from Drive)
 //   getFolderId() / setFolderId(id)                which Drive folder is used
 //   keyEmail() / setServiceAccountKey(key)         the service account in use; the key can be added later
 //
@@ -137,7 +137,7 @@ function createGoogle({ serviceAccountFile, serviceAccountKey = null, folderId }
   }
 
   // "Sign in with Google" on the web dashboard. Checks Google's signature, that the token
-  // hasn't expired, and that it was made for this Kiosk's own web client (clientId).
+  // hasn't expired, and that it was made for this Portal4U's own web client (clientId).
   const signInChecker = new OAuth2Client();
   async function verifyIdToken(idToken, clientId) {
     if (!clientId) throw new Error('Google sign-in isn\'t set up');

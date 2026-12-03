@@ -88,7 +88,7 @@ class KioskCoordinator(DataUpdateCoordinator[Players]):
         elif kind == "credential.rotate":
             await self._take_new_credential(msg)
         elif kind in ("relay.disabled", "relay.deleted"):
-            _LOGGER.warning("The Kiosk server says this relay was %s", kind.split(".")[1])
+            _LOGGER.warning("The Portal4U server says this relay was %s", kind.split(".")[1])
         elif kind == "hello":
             # A fresh connection: catch up on anything missed while it was down.
             await self.async_request_refresh()
@@ -103,7 +103,7 @@ class KioskCoordinator(DataUpdateCoordinator[Players]):
         )
         self.api.credential = credential
         await self.socket.send({"type": "credential.rotated", "credential_id": msg.get("credential_id")})
-        _LOGGER.info("Kiosk server handed this relay a new credential")
+        _LOGGER.info("Portal4U server handed this relay a new credential")
         # Using the new credential retires the old one (and closes this connection), so reconnect with it.
         await self.socket.reconnect()
 

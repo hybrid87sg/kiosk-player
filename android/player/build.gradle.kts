@@ -1,4 +1,4 @@
-// Kiosk Player: the Android TV app that shows the playlist full screen.
+// Portal4U Player: the Android TV app that shows the playlist full screen.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -13,8 +13,8 @@ android {
         applicationId = "com.kiosk.player"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "0.13.0"
+        versionCode = 15
+        versionName = "0.14.0"
     }
 
     signingConfigs {

@@ -1,4 +1,4 @@
-// The Kiosk Browser's core (src/core), tested against the real Kiosk server from ../server.
+// The Portal4U Kiosk's core (src/core), tested against the real Portal4U server from ../server.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');

@@ -50,7 +50,7 @@ class LibraryViewModel(private val repo: AdminRepository, onSignedOut: () -> Uni
         }
     }
 
-    /** [startsAt]/[expiresAt]: when it starts showing and leaves Kiosk, or null for no limit. */
+    /** [startsAt]/[expiresAt]: when it starts showing and leaves Portal4U, or null for no limit. */
     fun upload(file: UploadSource, startsAt: Long?, expiresAt: Long?) {
         if (_state.value.upload != null) return say("Wait for the current upload to finish")
         _state.update { it.copy(upload = Upload(file.name, 0f)) }
@@ -67,11 +67,11 @@ class LibraryViewModel(private val repo: AdminRepository, onSignedOut: () -> Uni
         say(if (startsAt == null && expiresAt == null) "${m.filename} shows with no date limits" else "${m.filename}: dates saved")
     }
 
-    /** "Remove from Kiosk". Google Drive keeps the file. */
+    /** "Remove from Portal4U". Google Drive keeps the file. */
     fun remove(m: Media) = launchSafely {
         repo.deleteMedia(m.id)
         _state.update { it.copy(library = repo.library()) }
-        say("${m.filename} removed from Kiosk. Google Drive still has it.")
+        say("${m.filename} removed from Portal4U. Google Drive still has it.")
     }
 
     fun restore(r: RemovedMedia, startsAt: Long?, expiresAt: Long?) = launchSafely {

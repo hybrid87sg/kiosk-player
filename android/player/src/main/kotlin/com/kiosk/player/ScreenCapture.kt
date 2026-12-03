@@ -40,7 +40,7 @@ object ScreenCapture {
         val decor = window.decorView
         val width = decor.width
         val height = decor.height
-        if (width <= 0 || height <= 0 || !decor.isAttachedToWindow) throw Problem("Kiosk Player isn't on screen right now.")
+        if (width <= 0 || height <= 0 || !decor.isAttachedToWindow) throw Problem("Portal4U Player isn't on screen right now.")
 
         val windowCopy = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         copy(windowCopy) { done -> PixelCopy.request(window, windowCopy, done, Handler(Looper.getMainLooper())) }
@@ -95,7 +95,7 @@ object ScreenCapture {
         when (result) {
             PixelCopy.SUCCESS -> Unit
             PixelCopy.ERROR_SOURCE_NO_DATA -> throw Problem("There's nothing on the screen right now (it may be in standby after hours).")
-            PixelCopy.ERROR_SOURCE_INVALID -> throw Problem("Kiosk Player isn't on screen right now.")
+            PixelCopy.ERROR_SOURCE_INVALID -> throw Problem("Portal4U Player isn't on screen right now.")
             PixelCopy.ERROR_TIMEOUT -> throw Problem("The screen took too long to answer.")
             else -> throw Problem("The screen couldn't take a picture (error $result).")
         }

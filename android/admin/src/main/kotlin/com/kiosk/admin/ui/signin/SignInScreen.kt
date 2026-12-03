@@ -78,11 +78,11 @@ fun SignInScreen(app: KioskAdminApplication) {
                 val config = repo.serverConfig()
                 if (config.role == "relay") {
                     throw ApiException(
-                        "This is the relay for ${config.siteName ?: "another site"}. Sign in with the main Kiosk server's address instead.",
+                        "This is the relay for ${config.siteName ?: "another site"}. Sign in with the main Portal4U server's address instead.",
                     )
                 }
                 if (config.signIn != "password") {
-                    throw ApiException("This server is older than this app. Update the Kiosk add-on to 0.6.0 or newer, then sign in again.")
+                    throw ApiException("This server is older than this app. Update the Portal4U add-on to 0.6.0 or newer, then sign in again.")
                 }
                 val session = repo.signIn(username, password)
                 password = ""
@@ -112,7 +112,7 @@ fun SignInScreen(app: KioskAdminApplication) {
                 ) {
                     Icon(Icons.Outlined.Tv, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(38.dp))
                 }
-                Text("Kiosk Admin", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text("Portal4U Admin", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "Choose what plays on every screen, from your phone.",
                     style = MaterialTheme.typography.bodyLarge,
@@ -156,7 +156,7 @@ fun SignInScreen(app: KioskAdminApplication) {
                         else Text("Sign in")
                     }
                     Text(
-                        "Whoever runs Kiosk makes your username and password, on the Users page.",
+                        "Whoever runs Portal4U makes your username and password, on the Users page.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

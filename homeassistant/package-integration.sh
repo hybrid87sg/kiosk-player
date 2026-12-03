@@ -19,4 +19,4 @@ cp -r "$src/published/." "$out/"
 find "$out" -name '__pycache__' -type d -prune -exec rm -rf {} +
 
 version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$out/custom_components/kiosk_player/manifest.json")"
-echo "Kiosk Player integration $version is in $out"
+echo "Portal4U Player integration $version is in $out"

@@ -1,4 +1,4 @@
-// Kiosk Browser for Windows: the window, and how customers and staff use it.
+// Portal4U Kiosk for Windows: the window, and how customers and staff use it.
 //
 // One full-screen window (no title bar, menus or address bar) shows player.html:
 // the signage playlist while nobody uses the kiosk, the pairing code during setup,
@@ -280,13 +280,13 @@ function restart(kind) {
   if (kind === 'device') {
     log('Restarting this PC, as asked on the dashboard');
     try {
-      spawn('shutdown', ['/r', '/t', '5', '/c', 'Kiosk Browser: restart asked for on the Kiosk dashboard'], { detached: true, stdio: 'ignore' }).unref();
+      spawn('shutdown', ['/r', '/t', '5', '/c', 'Portal4U Kiosk: restart asked for on the Portal4U dashboard'], { detached: true, stdio: 'ignore' }).unref();
     } catch (err) {
       log('Could not restart the PC:', err.message);
     }
     return;
   }
-  log('Restarting Kiosk Browser, as asked on the dashboard');
+  log('Restarting Portal4U Kiosk, as asked on the dashboard');
   quitting = true;
   app.relaunch();
   app.exit(0);
@@ -321,7 +321,7 @@ function maybeInstall() {
   }
   if (!app.isPackaged) { log(`Update ${ready.version} is ready (not installed: not running from an installation)`); return; }
   installing = true;
-  log(`Installing Kiosk Browser ${ready.version}`);
+  log(`Installing Portal4U Kiosk ${ready.version}`);
   controller.remote.installing();
   controller.reportNow().finally(() => {
     try {

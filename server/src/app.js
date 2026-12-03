@@ -109,7 +109,7 @@ function createApp({
   transcode = null,
   // The folder with the TV app to send to screens (player-app.js); null = no updates from here.
   playerAppDir = null,
-  // The Windows Kiosk Browser installer for PCs updating themselves (windows-app.js); null = none.
+  // The Windows Portal4U Kiosk installer for PCs updating themselves (windows-app.js); null = none.
   windowsApp = null,
   log = console.log,
 }) {
@@ -274,7 +274,7 @@ function createApp({
       const result = relays.authenticate(secret, ['proxy']);
       // 503, never 401/403: a TV reads 401 as "removed" and forgets its pairing and files.
       // A refused relay is a problem at the relay, so its TVs keep playing what they have.
-      if (result.error) return res.status(503).json({ error: `Relay refused by the main Kiosk server: ${result.error}` });
+      if (result.error) return res.status(503).json({ error: `Relay refused by the main Portal4U server: ${result.error}` });
       req.relay = result.relay;
       req.kioskSite = result.relay.site;
       return next();
@@ -287,7 +287,7 @@ function createApp({
     const known = relays.relayBySite(claimed);
     const paired = known && db.prepare(`SELECT 1 FROM relay_credentials WHERE relay_id = ? AND kind = 'proxy' AND revoked_at IS NULL`).get(known.id);
     if (getSetting(db, 'relays_require_credentials') || paired || (known && known.status === 'disabled')) {
-      return res.status(503).json({ error: 'This relay must be paired with the main Kiosk server. Add its pairing code in the relay add-on’s Configuration tab.' });
+      return res.status(503).json({ error: 'This relay must be paired with the main Portal4U server. Add its pairing code in the relay add-on’s Configuration tab.' });
     }
     req.unpairedRelay = known || null;
     req.kioskSite = claimed;
@@ -394,7 +394,7 @@ function createApp({
     googleTries.set(visitor, [...mine, now]);
     googleTriesOverall.push(now);
     const clientId = getSetting(db, 'google_web_client_id');
-    if (!clientId) return res.status(400).json({ error: 'Google sign-in isn’t set up on this Kiosk yet (Settings → Public dashboard).' });
+    if (!clientId) return res.status(400).json({ error: 'Google sign-in isn’t set up on this Portal4U yet (Settings → Public dashboard).' });
     const credential = (req.body || {}).credential;
     if (typeof credential !== 'string' || !credential || credential.length > 8192) return res.status(400).json({ error: 'No Google sign-in received' });
     let email;
@@ -406,8 +406,8 @@ function createApp({
     }
     const user = db.prepare(`SELECT * FROM users WHERE google_email = ?`).get(String(email).toLowerCase());
     if (!user) {
-      log(`Google sign-in refused: that Google account isn't linked to a Kiosk user`);
-      return res.status(403).json({ error: `${email} isn’t linked to a Kiosk user. Ask whoever runs Kiosk to link it on the Users page.` });
+      log(`Google sign-in refused: that Google account isn't linked to a Portal4U user`);
+      return res.status(403).json({ error: `${email} isn’t linked to a Portal4U user. Ask whoever runs Portal4U to link it on the Users page.` });
     }
     // The first sign-in remembers which Google account this is. After that only the same
     // account gets in, even if its email address later belongs to a different account.
@@ -415,7 +415,7 @@ function createApp({
       db.prepare(`UPDATE users SET google_sub = ? WHERE id = ? AND google_sub IS NULL`).run(sub, user.id);
     } else if (user.google_sub !== sub) {
       log(`Google sign-in refused for ${user.email}: a different Google account with the linked address`);
-      return res.status(403).json({ error: `This isn’t the Google account that was linked for ${email}. Ask whoever runs Kiosk to link it again on the Users page.` });
+      return res.status(403).json({ error: `This isn’t the Google account that was linked for ${email}. Ask whoever runs Portal4U to link it again on the Users page.` });
     }
     const token = auth.newToken();
     db.prepare(`INSERT INTO sessions (token, user_id, created_at, method) VALUES (?, ?, ?, 'google')`).run(auth.hashToken(token), user.id, now);
@@ -438,7 +438,7 @@ function createApp({
 
   // Change your own password. Other devices signed in as you are signed out.
   app.post('/api/auth/password', requireAnyUser, async (req, res) => {
-    if (req.user.viaHomeAssistant) return res.status(400).json({ error: 'You are signed in through Home Assistant, which has no Kiosk password' });
+    if (req.user.viaHomeAssistant) return res.status(400).json({ error: 'You are signed in through Home Assistant, which has no Portal4U password' });
     const body = req.body || {};
     const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(req.user.id);
     if (!(await auth.checkPassword(body.current_password, user.password_hash))) {
@@ -569,7 +569,7 @@ function createApp({
   const mediaColumns = `id, filename, type, mime, size, md5, width, height, orientation, created_at, starts_at, expires_at`;
   const removedColumns = `${mediaColumns}, removed_at, removed_reason`;
 
-  // Takes a file out of Kiosk: out of the library and every playlist, and off
+  // Takes a file out of Portal4U: out of the library and every playlist, and off
   // the screens (their playlists change, so they drop it). Google Drive is not
   // touched, and the file can be restored from "Expired and removed".
   function retireMedia(ids, reason) {
@@ -585,14 +585,14 @@ function createApp({
     pruneCache();
   }
 
-  // Files whose expiry date has passed leave Kiosk.
+  // Files whose expiry date has passed leave Portal4U.
   function expireDue() {
     const due = db.prepare(`SELECT id FROM media WHERE removed_at IS NULL AND expires_at <= ?`).all(Date.now());
     retireMedia(due.map((r) => r.id), 'expired');
   }
 
   // A file's dates from the apps: when it starts showing (null = straight away)
-  // and when it leaves Kiosk (null = never; otherwise in the future, after the start).
+  // and when it leaves Portal4U (null = never; otherwise in the future, after the start).
   function checkSchedule(startsAt, expiresAt) {
     for (const [name, value] of [['starts_at', startsAt], ['expires_at', expiresAt]]) {
       if (value != null && !Number.isSafeInteger(value)) return { error: `${name} must be a time in milliseconds, or null` };
@@ -799,8 +799,8 @@ function createApp({
     res.json(presentMedia(media));
   });
 
-  // "Remove from Kiosk": out of the library, playlists and screens. The file
-  // stays in Google Drive; Kiosk never deletes anything there.
+  // "Remove from Portal4U": out of the library, playlists and screens. The file
+  // stays in Google Drive; Portal4U never deletes anything there.
   app.delete('/api/media/:id', requireContent, (req, res) => {
     const media = db.prepare(`SELECT * FROM media WHERE id = ? AND removed_at IS NULL`).get(req.params.id);
     if (!media) return res.status(404).json({ error: 'Not found' });
@@ -1167,11 +1167,11 @@ function createApp({
       model: d.model,
       site: d.site,
       kind: d.kind === 'browser' ? 'browser' : 'tv',
-      // A Kiosk Browser's settings, without the PIN itself.
+      // A Portal4U Kiosk's settings, without the PIN itself.
       // Web Kiosk settings, for every screen (an Android screen can be a Web Kiosk too, 0.12.0).
       browser: (({ pin, ...rest }) => ({ ...rest, has_pin: Boolean(pin) }))(browserSettings(d)),
       screen_mode: screenModeOf(d),
-      // Web Kiosk needs Kiosk Player 0.12.0 or newer on an Android screen.
+      // Web Kiosk needs Portal4U Player 0.12.0 or newer on an Android screen.
       can_web_kiosk: d.kind === 'browser' || versionAtLeast(d.app_version, '0.12.0'),
       touchscreen: d.touchscreen == null ? null : Boolean(d.touchscreen),
       webview_version: d.webview_version ?? null, // null = not reported; '' = no web viewer
@@ -1260,15 +1260,15 @@ function createApp({
   // Why this screen can't take a Reset sync or an app update right now (null = it can).
   function cannotResync(d) {
     if (d.kind === 'browser') return 'Reset sync is for TVs.';
-    if (d.version_code == null) return `${d.name || 'This screen'} has an older Kiosk Player. Install 0.11.0 or newer on it by hand first.`;
+    if (d.version_code == null) return `${d.name || 'This screen'} has an older Portal4U Player. Install 0.11.0 or newer on it by hand first.`;
     return null;
   }
   function cannotUpdate(d) {
     if (d.kind === 'browser') return cannotUpdateWindows(d);
     if (!playerApp) return 'This server has no TV app to send. It comes with the Home Assistant add-on.';
-    if (d.version_code == null) return `${d.name || 'This screen'} has an older Kiosk Player. Install 0.11.0 or newer on it by hand once; later updates come from here.`;
+    if (d.version_code == null) return `${d.name || 'This screen'} has an older Portal4U Player. Install 0.11.0 or newer on it by hand once; later updates come from here.`;
     if (d.version_code >= playerApp.version_code) return `${d.name || 'This screen'} already has the newest app.`;
-    if (d.can_install_apps === 0) return `On the TV, allow Kiosk Player under Settings → Apps → Special app access → Install unknown apps first.`;
+    if (d.can_install_apps === 0) return `On the TV, allow Portal4U Player under Settings → Apps → Special app access → Install unknown apps first.`;
     return null;
   }
 
@@ -1312,31 +1312,31 @@ function createApp({
   }
 
   function cannotRestart(d, kind) {
-    const app = d.kind === 'browser' ? 'Kiosk Browser' : 'Kiosk Player';
+    const app = d.kind === 'browser' ? 'Portal4U Kiosk' : 'Portal4U Player';
     if (!versionAtLeast(d.app_version, '0.13.0')) return `${d.name || 'This screen'} has an older ${app}. Restart needs ${app} 0.13.0 or newer.`;
     if (kind === 'device' && !d.can_reboot) {
       return d.kind === 'browser'
-        ? 'Windows didn’t allow Kiosk Browser to restart this PC.'
+        ? 'Windows didn’t allow Portal4U Kiosk to restart this PC.'
         : 'Android only lets an app restart the whole device on some boxes, and this isn’t one of them. Use Restart app, or unplug it.';
     }
     return null;
   }
 
   function cannotScreenshot(d) {
-    const app = d.kind === 'browser' ? 'Kiosk Browser' : 'Kiosk Player';
+    const app = d.kind === 'browser' ? 'Portal4U Kiosk' : 'Portal4U Player';
     if (!versionAtLeast(d.app_version, '0.13.0')) return `${d.name || 'This screen'} has an older ${app}. See screen needs ${app} 0.13.0 or newer.`;
     return null;
   }
 
   // ----- Windows PCs updating themselves (0.13.0) -----
 
-  // A Kiosk Browser that isn't on Windows (the Mac test build). Older ones don't say: Windows.
+  // A Portal4U Kiosk that isn't on Windows (the Mac test build). Older ones don't say: Windows.
   const notWindows = (d) => Boolean(d.platform) && d.platform !== 'win32';
 
   function cannotUpdateWindows(d) {
     if (notWindows(d)) return 'Updates from here are for Windows PCs. This is the Mac test build: download a new one from GitHub.';
     if (!versionAtLeast(d.app_version, '0.13.0')) {
-      return `${d.name || 'This PC'} has an older Kiosk Browser. Install 0.13.0 or newer on it by hand once (uninstall the old one first); later updates come from here.`;
+      return `${d.name || 'This PC'} has an older Portal4U Kiosk. Install 0.13.0 or newer on it by hand once (uninstall the old one first); later updates come from here.`;
     }
     if (!windowsApp) return 'This server has no Windows installer to send.';
     if (!windowsApp.ready) {
@@ -1345,7 +1345,7 @@ function createApp({
         ? `The server couldn’t get the Windows installer yet: ${windowsApp.problem} It tries again by itself.`
         : 'The server is fetching the Windows installer. Try again in a few minutes.';
     }
-    if (versionNumber(d.app_version) >= versionNumber(windowsApp.ready.version)) return `${d.name || 'This PC'} already has the newest Kiosk Browser.`;
+    if (versionNumber(d.app_version) >= versionNumber(windowsApp.ready.version)) return `${d.name || 'This PC'} already has the newest Portal4U Kiosk.`;
     return null;
   }
 
@@ -1363,7 +1363,7 @@ function createApp({
     };
   }
 
-  // Overnight updates: a PC with an older Kiosk Browser (0.13.0 or newer, which knows how)
+  // Overnight updates: a PC with an older Portal4U Kiosk (0.13.0 or newer, which knows how)
   // is given an update to install by itself outside working hours.
   function offerWindowsUpdate(device) {
     if (device.kind !== 'browser' || !windowsApp || device.update_id || notWindows(device)) return;
@@ -1414,7 +1414,7 @@ function createApp({
       if (body.playlist_id !== null && !findPlaylist(body.playlist_id)) return { error: 'Unknown playlist' };
       out.playlist_id = body.playlist_id;
     }
-    // A Kiosk Browser's settings.
+    // A Portal4U Kiosk's settings.
     if (body.kiosk_url !== undefined) {
       if (body.kiosk_url === null || body.kiosk_url === '') out.kiosk_url = null;
       else {
@@ -1707,7 +1707,7 @@ function createApp({
   async function notify(title, message, tag) {
     const targets = notifyTargets();
     if (!homeAssistant || !targets.length) return false;
-    // Tapping the notification opens Kiosk Signage in the Home Assistant app.
+    // Tapping the notification opens Portal4U in the Home Assistant app.
     const url = homeAssistant.panelPath ? await homeAssistant.panelPath() : LOCAL_PANEL;
     const results = await Promise.allSettled(
       targets.map((t) => homeAssistant.send(t, { title, message, data: { url, tag } })),
@@ -1922,10 +1922,10 @@ function createApp({
   });
 
   app.post('/api/settings/test-notification', requireUsers, async (req, res) => {
-    if (!homeAssistant) return res.status(400).json({ error: 'Notifications work when Kiosk runs as a Home Assistant add-on' });
+    if (!homeAssistant) return res.status(400).json({ error: 'Notifications work when Portal4U runs as a Home Assistant add-on' });
     if (!notifyTargets().length) return res.status(400).json({ error: 'Tick at least one device to notify first' });
-    const sent = await notify('Kiosk Signage test', 'Notifications are working. You\'ll hear from Kiosk when a screen goes offline during working hours.', 'kiosk-test');
-    if (!sent) return res.status(502).json({ error: 'Home Assistant didn\'t accept the notification. Check the Kiosk add-on log.' });
+    const sent = await notify('Portal4U test', 'Notifications are working. You\'ll hear from Portal4U when a screen goes offline during working hours.', 'kiosk-test');
+    if (!sent) return res.status(502).json({ error: 'Home Assistant didn\'t accept the notification. Check the Portal4U add-on log.' });
     res.json({ ok: true });
   });
 
@@ -1944,7 +1944,7 @@ function createApp({
     const appVersion = typeof body.app_version === 'string' ? body.app_version : null;
     const model = typeof body.model === 'string' ? body.model.trim().slice(0, 80) || null : null;
     const caps = normalizeDecoderCaps(body.decoders);
-    const kind = body.kind === 'browser' ? 'browser' : null; // a Windows Kiosk Browser, or a TV
+    const kind = body.kind === 'browser' ? 'browser' : null; // a Windows Portal4U Kiosk, or a TV
     const insert = db.prepare(
       `INSERT INTO devices (token, pairing_code, app_version, model, site, decoder_caps, last_seen, created_at, kind)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
@@ -2074,7 +2074,7 @@ function createApp({
           url: '/api/player/app.apk',
         } : null,
       },
-      // A Windows Kiosk Browser's page and rules (null for TVs).
+      // A Windows Portal4U Kiosk's page and rules (null for TVs).
       // Video Kiosk or Web Kiosk, and the web page's settings (also the staff PIN, for a
       // Video Kiosk's corner taps). Apps from before 0.12.0 ignore both and play signage.
       mode: screenModeOf(device),
@@ -2082,7 +2082,7 @@ function createApp({
     };
   }
 
-  // What a Kiosk Browser needs: its page, when to go back to signage, which other sites
+  // What a Portal4U Kiosk needs: its page, when to go back to signage, which other sites
   // customers may open, and the staff PIN (only as a salted hash; it is checked on the PC).
   const KIOSK_IDLE_DEFAULT = 90;
   function browserSettings(device) {

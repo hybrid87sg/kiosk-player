@@ -2,10 +2,10 @@
 
 The automatic tests (below) run every piece for real on one machine. These checks repeat the
 ones that depend on real networks and real Home Assistants. **Do them only when you choose to**:
-they need Kiosk server 0.7.0 on the main Home Assistant, which isn't released yet.
+they need Portal4U server 0.7.0 on the main Home Assistant, which isn't released yet.
 
-What you need: the main Home Assistant (Kiosk Signage add-on, main mode), the Qoltured and Linsy
-Home Assistants (Kiosk add-on in relay mode, Kiosk Player integration from HACS), and one TV at each.
+What you need: the main Home Assistant (Portal4U add-on, main mode), the Qoltured and Linsy
+Home Assistants (Portal4U add-on in relay mode, Portal4U Player integration from HACS), and one TV at each.
 
 ## Before you start
 
@@ -20,9 +20,9 @@ Home Assistants (Kiosk add-on in relay mode, Kiosk Player integration from HACS)
 For Qoltured, then Linsy:
 
 - [ ] On the main server, press **Pairing code** on the relay. Keep the code on screen.
-- [ ] On that site's Home Assistant: Kiosk add-on → Configuration → **Pairing code** → paste → Save → Restart.
+- [ ] On that site's Home Assistant: Portal4U add-on → Configuration → **Pairing code** → paste → Save → Restart.
       Its page (Open web UI) should say **Paired as Qoltured**.
-- [ ] Settings → Devices & services → Add integration → **Kiosk Player**: the main server's Tailscale
+- [ ] Settings → Devices & services → Add integration → **Portal4U Player**: the main server's Tailscale
       address and the same code. A device for the relay and one per TV appear.
 - [ ] On the main server the relay shows both pieces **paired**, and **Home Assistant connected now**.
 
@@ -35,12 +35,12 @@ For Qoltured, then Linsy:
 
 - [ ] On Qoltured's Home Assistant, open a TV's device and change **Playlist choice**. The TV changes
       within a minute, and the main server's Screens page shows the new playlist.
-- [ ] Make an automation there: trigger *Time 18:00* (or a button), action **Kiosk Player: Play playlist**,
+- [ ] Make an automation there: trigger *Time 18:00* (or a button), action **Portal4U Player: Play playlist**,
       screens = the TV, playlist = `Automatic` (or a playlist's name). Run it and watch the TV change.
 
 ## Outages (cases 8, 9 and 10)
 
-- [ ] **Main server outage:** stop the Kiosk add-on on the main Home Assistant for 5 minutes.
+- [ ] **Main server outage:** stop the Portal4U add-on on the main Home Assistant for 5 minutes.
       Both relays show **Main server connected: off**; TVs keep playing what they have. Start it again:
       both reconnect by themselves within a minute; nothing asks to re-pair.
 - [ ] **Tailscale drop at one site:** at Qoltured only, stop the Tailscale add-on for 5 minutes. Only
@@ -52,7 +52,7 @@ For Qoltured, then Linsy:
 ## Revoking (case 11), only if you want to see it
 
 - [ ] On the main server, **Revoke…** Qoltured's credentials. Its TVs keep playing (they are not removed);
-      its Home Assistant shows **Reconfigure** for Kiosk Player.
+      its Home Assistant shows **Reconfigure** for Portal4U Player.
 - [ ] Recover: **New pairing code**, put it in the add-on's option (restart it) and in the Reconfigure form.
       The same TVs come back without being added again.
 
@@ -77,7 +77,7 @@ site that the test can cut (standing in for Tailscale). `server/test/boundaries.
 | 4 | Player ownership | same | automatic |
 | 5 | Playlist control | `test_playlist_control_and_automation` | automatic |
 | 6 | Announcement control | not built (decision D4) | n/a |
-| 7 | Home Assistant automation → Kiosk action | `test_playlist_control_and_automation` | automatic + checklist |
+| 7 | Home Assistant automation → Portal4U action | `test_playlist_control_and_automation` | automatic + checklist |
 | 8 | Main server outage | `test_outages_link_drops_and_restarts` | automatic + checklist |
 | 9 | Tailscale drop | same (one site's link cut) | automatic + checklist |
 | 10 | Relay restart and reconnection | same | automatic + checklist |

@@ -80,7 +80,7 @@ test('sign-in: a username and password made on the Users page', async (t) => {
   const { call, signIn } = await startServer(t);
   const login = (username, password) => call('POST', '/api/auth/login', { json: { username, password } });
 
-  // The apps learn how to sign in, and can tell this is a Kiosk server.
+  // The apps learn how to sign in, and can tell this is a Portal4U server.
   const config = await (await call('GET', '/api/config')).json();
   assert.match(config.server_id, /^[0-9a-f-]{36}$/);
   assert.deepEqual(config, {
@@ -259,7 +259,7 @@ test('library: Drive folder sync, shapes, and file picker upload into Drive', as
   assert.equal((await upload(boss, 'notes.txt', 'hi', 'text/plain')).status, 415);
   assert.equal((await upload(boss, 'big.mp4', crypto.randomBytes(2 * 1024 * 1024))).status, 413);
 
-  // "Remove from Kiosk" leaves Google Drive alone, and the next sync doesn't bring it back.
+  // "Remove from Portal4U" leaves Google Drive alone, and the next sync doesn't bring it back.
   const video = library.items.find((m) => m.filename === 'Lobby promo.mp4');
   assert.equal((await call('DELETE', `/api/media/${video.id}`, { token: boss })).status, 200);
   assert.equal(google.has(dropped.id), true);
@@ -512,7 +512,7 @@ test('Home Assistant sidebar: trusted only on the ingress port, from Home Assist
   assert.deepEqual(me, { username: 'Hairil', email: 'Hairil', role: 'superadmin', via_home_assistant: true });
   assert.equal((await fetch(`${ingressBase}/api/users`, { headers: haHeaders })).status, 200);
   // The same page is served there too.
-  assert.match(await (await fetch(`${ingressBase}/`)).text(), /Kiosk Signage/);
+  assert.match(await (await fetch(`${ingressBase}/`)).text(), /Portal4U/);
 
   // On the normal port, the same headers mean nothing.
   assert.equal((await fetch(`${base}/api/me`, { headers: haHeaders })).status, 401);
@@ -892,7 +892,7 @@ test('another site: TVs reach the main server through a relay that keeps copies 
   assert.equal((await viaRelay(list.items[0].url)).status, 401);
 });
 
-test('file expiry: an expired file leaves Kiosk and every screen, but stays in Google Drive', async (t) => {
+test('file expiry: an expired file leaves Portal4U and every screen, but stays in Google Drive', async (t) => {
   const { call, signIn, upload, google, app } = await startServer(t);
   const boss = await signIn(BOSS);
   await call('POST', '/api/users', { token: boss, json: { username: 'up@example.com', role: 'content_uploader', password: PASSWORD } });

@@ -1,4 +1,4 @@
-// What the dashboard asks a Kiosk Browser to do (0.13.0), without any window:
+// What the dashboard asks a Portal4U Kiosk to do (0.13.0), without any window:
 //
 //   Restart     the app, or the whole PC. The request's id is saved first, so once
 //               the app is running again it reports "done" instead of restarting again.
@@ -29,7 +29,7 @@ function createRemote({ store, dataDir, events, log = () => {}, fetchImpl = fetc
   let failed = null; // { version, at }: a version that didn't download isn't tried again for an hour
   const RETRY_FAILED_MS = 60 * 60 * 1000;
 
-  const installerFor = (u) => path.join(updateDir, `KioskBrowser-Setup-${String(u.version).replace(/[^0-9A-Za-z.-]/g, '')}.exe`);
+  const installerFor = (u) => path.join(updateDir, `Portal4U-Kiosk-Setup-${String(u.version).replace(/[^0-9A-Za-z.-]/g, '')}.exe`);
 
   async function sha256Of(file) {
     const hash = crypto.createHash('sha256');

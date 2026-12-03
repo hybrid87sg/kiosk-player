@@ -1,4 +1,4 @@
-/* The Kiosk colours (0.12.0): dark brown and terracotta, the same as the TV app and the dashboard. */
+/* The Portal4U colours (0.12.0): dark brown and terracotta, the same as the TV app and the dashboard. */
 @font-face { font-family: "Fraunces"; font-weight: 100 900; src: url("fonts/fraunces.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Sans"; font-weight: 400 700; src: url("fonts/instrument-sans.woff2") format("woff2"); }
 :root {

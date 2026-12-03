@@ -1,4 +1,4 @@
-"""Shared parts of every Kiosk Player entity: one device per screen, one for the relay."""
+"""Shared parts of every Portal4U Player entity: one device per screen, one for the relay."""
 
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ def relay_device_info(entry: KioskConfigEntry) -> DeviceInfo:
     coordinator = entry.runtime_data
     return DeviceInfo(
         identifiers={(DOMAIN, entry.unique_id)},
-        name=entry.data.get(CONF_RELAY_NAME) or "Kiosk relay",
-        manufacturer="Kiosk Signage",
+        name=entry.data.get(CONF_RELAY_NAME) or "Portal4U relay",
+        manufacturer="Portal4U",
         model="Relay",
         sw_version=coordinator.server_version,
     )
@@ -58,8 +58,8 @@ class KioskPlayerEntity(CoordinatorEntity[KioskCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, player_identifier(relay_id, player_id))},
             name=player.get("name") or f"Screen {player_id}",
-            manufacturer="Kiosk Signage",
-            model=player.get("model") or "Kiosk Player TV",
+            manufacturer="Portal4U",
+            model=player.get("model") or "Portal4U Player TV",
             sw_version=player.get("app_version"),
             suggested_area=player.get("location"),
             via_device=(DOMAIN, relay_id),

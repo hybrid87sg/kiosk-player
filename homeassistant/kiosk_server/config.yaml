@@ -1,8 +1,8 @@
-# Tells Home Assistant how to run the Kiosk server as an add-on.
-name: Kiosk Signage Server
-version: "0.13.1"
+# Tells Home Assistant how to run the Portal4U server as an add-on.
+name: Portal4U Server
+version: "0.14.0"
 slug: kiosk_server
-description: The server for the Kiosk Admin phone app and the Kiosk Player TV app.
+description: The server for the Portal4U Admin phone app and the Portal4U Player TV app.
 url: https://github.com/hybrid87sg/kiosk-player
 arch:
   - aarch64
@@ -13,7 +13,7 @@ boot: auto
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:television-play
-panel_title: Kiosk Signage
+panel_title: Portal4U
 panel_admin: true
 # Lets the add-on ask Home Assistant to send notifications (e.g. to your phone's
 # Home Assistant app) when a screen goes offline.
@@ -23,7 +23,7 @@ webui: "http://[HOST]:[PORT:3000]"
 ports:
   3000/tcp: 3000
 ports_description:
-  3000/tcp: Kiosk server (the apps connect here)
+  3000/tcp: Portal4U server (the apps connect here)
 # The add-on's own config folder. The Google key can be put here as a file; the
 # easier way is the Settings page of the web interface (upload or paste).
 map:

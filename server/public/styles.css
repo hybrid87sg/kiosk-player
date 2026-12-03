@@ -1,4 +1,4 @@
-/* Kiosk Signage web interface: the showroom colours (0.11.3), in two themes.
+/* Portal4U web interface: the showroom colours (0.11.3), in two themes.
    Light: cream, ink and terracotta. Dark: warm brown. "Automatic" follows the
    computer's own setting. The theme is chosen in the side menu (theme.js sets
    data-theme on <html> before the page draws). The rest of this file only uses

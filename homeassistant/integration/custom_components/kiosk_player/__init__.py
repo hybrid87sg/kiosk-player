@@ -1,6 +1,6 @@
-"""Kiosk Player: this site's Kiosk screens in Home Assistant.
+"""Portal4U Player: this site's Portal4U screens in Home Assistant.
 
-Paired with the main Kiosk server as one relay, it shows the relay's screens as devices
+Paired with the main Portal4U server as one relay, it shows the relay's screens as devices
 (online, playlist, file playing, ...), lets automations change a screen's playlist or
 make it refresh, and listens on a live connection so changes show up at once.
 """

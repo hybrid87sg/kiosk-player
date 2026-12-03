@@ -125,7 +125,7 @@ private fun PlayersScreen(ctx: ScreenContext, state: PlayersUiState, vm: Players
                     Column(Modifier.padding(CardPadding), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("Add a player", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Text(
-                            "Open Kiosk Player on the TV and let it find the server; it then appears under New TVs waiting. " +
+                            "Open Portal4U Player on the TV and let it find the server; it then appears under New TVs waiting. " +
                                 "Or scan the QR code it shows, or type its code.",
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -164,7 +164,7 @@ private fun PlayersScreen(ctx: ScreenContext, state: PlayersUiState, vm: Players
             if (devices == null) {
                 item { Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
             } else if (devices.isEmpty()) {
-                item { EmptyState("No players yet", "Scan the QR code on a TV running Kiosk Player to add it.") }
+                item { EmptyState("No players yet", "Scan the QR code on a TV running Portal4U Player to add it.") }
             } else {
                 devices.groupBy {
                     // Locations are one list, whichever site a player connects through.
@@ -377,7 +377,7 @@ private fun PlayerSetupForm(
     // A screen can instead be pinned to one of its location's extra playlists.
     val where = location.trim()
     val extras = playlists.filter { p -> !p.auto && ((!p.unassigned && p.location == where) || p.id == playlistId) }
-    // Turning the picture upside down needs Kiosk Player 0.5.0 or newer on the TV.
+    // Turning the picture upside down needs Portal4U Player 0.5.0 or newer on the TV.
     val cantFlip = existing != null && !existing.canFlip
 
     Column(
@@ -437,7 +437,7 @@ private fun PlayerSetupForm(
                             )
                             if (off) {
                                 Text(
-                                    "Needs Kiosk Player 0.5.0 or newer on this TV",
+                                    "Needs Portal4U Player 0.5.0 or newer on this TV",
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 )
@@ -448,7 +448,7 @@ private fun PlayerSetupForm(
             }
         }
         Text(
-            "Kiosk Player turns the picture to match, because TV boxes always send a landscape picture.",
+            "Portal4U Player turns the picture to match, because TV boxes always send a landscape picture.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 

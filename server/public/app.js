@@ -1,4 +1,4 @@
-// Kiosk Signage web interface.
+// Portal4U web interface.
 //
 // One page, no build step: it asks the server's API (the same one the phone
 // app uses) for data, and draws the screens with plain DOM calls. Text from
@@ -256,7 +256,7 @@ function scheduleChips(m) {
   }
   if (m.expires_at != null) {
     const soon = m.expires_at - Date.now() <= 3 * DAY_MS;
-    chips.push(el('span', { class: `chip ${soon ? 'attention' : 'primary'}`, title: 'After this day it leaves Kiosk and every screen. Google Drive keeps it.' },
+    chips.push(el('span', { class: `chip ${soon ? 'attention' : 'primary'}`, title: 'After this day it leaves Portal4U and every screen. Google Drive keeps it.' },
       `Shows until ${shortDate(m.expires_at - 1)}`));
   }
   return chips;
@@ -285,7 +285,7 @@ function scheduleDialog({ title, text, startsAt = null, expiresAt = null, saveLa
     el('div', { class: 'row', style: 'gap:16px;align-items:flex-end' },
       el('label', { class: 'field' }, 'Show from (optional)', from),
       el('label', { class: 'field' }, 'Show until (optional)', until)),
-    el('p', { class: 'meta', style: 'margin:0' }, 'Before the first day it waits in the library; after the last day it leaves Kiosk and every screen. Google Drive keeps it either way.'),
+    el('p', { class: 'meta', style: 'margin:0' }, 'Before the first day it waits in the library; after the last day it leaves Portal4U and every screen. Google Drive keeps it either way.'),
     el('div', { class: 'dialog-actions' },
       el('button', { type: 'button', class: 'btn text', onclick: () => dialog.close() }, 'Cancel'),
       el('button', { type: 'button', class: 'btn', onclick: () => save(null, null) }, 'No dates'),
@@ -345,13 +345,13 @@ function renderGoogleSignIn() {
   const holder = el('div', { style: 'display:flex;justify-content:center;min-height:44px' });
   fill(app, el('div', { class: 'signin' },
     el('div', { class: 'brand-mark' }, icon('screens', 36)),
-    el('h1', {}, 'Kiosk Signage'),
+    el('h1', {}, 'Portal4U'),
     el('p', { class: 'sub' }, 'Manage what plays on your screens.'),
     el('div', { class: 'card', style: 'display:flex;flex-direction:column;gap:14px;text-align:left' },
       config.web_google_client_id
         ? [holder, problem,
-          el('p', { class: 'meta', style: 'margin:0' }, 'Use the Google account that whoever runs Kiosk linked to your user. Passwords work only at home or over Tailscale.')]
-        : el('p', { class: 'note', style: 'margin:0' }, 'Google sign-in isn’t set up yet. Whoever runs Kiosk can set it up under Settings → Public dashboard.'))));
+          el('p', { class: 'meta', style: 'margin:0' }, 'Use the Google account that whoever runs Portal4U linked to your user. Passwords work only at home or over Tailscale.')]
+        : el('p', { class: 'note', style: 'margin:0' }, 'Google sign-in isn’t set up yet. Whoever runs Portal4U can set it up under Settings → Public dashboard.'))));
   if (!config.web_google_client_id) return;
   loadGoogleButton().then(() => {
     window.google.accounts.id.initialize({
@@ -400,10 +400,10 @@ function renderSignIn() {
   el('label', { class: 'field', for: 'signin-username' }, 'Username', username),
   el('label', { class: 'field', for: 'signin-password' }, 'Password', password),
   problem, button,
-  el('p', { class: 'meta', style: 'margin:0' }, 'Don’t have a username? Whoever runs Kiosk makes one for you on the Users page.'));
+  el('p', { class: 'meta', style: 'margin:0' }, 'Don’t have a username? Whoever runs Portal4U makes one for you on the Users page.'));
   fill(app, el('div', { class: 'signin' },
     el('div', { class: 'brand-mark' }, icon('screens', 36)),
-    el('h1', {}, 'Kiosk Signage'),
+    el('h1', {}, 'Portal4U'),
     el('p', { class: 'sub' }, 'Manage what plays on your screens.'),
     form));
   username.focus();
@@ -436,7 +436,7 @@ function renderShell() {
     },
   }, icon(collapsed ? 'expand' : 'collapse', 18));
   const nav = el('nav', { class: `nav${collapsed ? ' collapsed' : ''}`, 'aria-label': 'Main' },
-    el('div', { class: 'brand' }, el('span', { class: 'brand-mark' }, icon('screens', 20)), el('span', { class: 'label' }, 'Kiosk Signage'), toggle),
+    el('div', { class: 'brand' }, el('span', { class: 'brand-mark' }, icon('screens', 20)), el('span', { class: 'label' }, 'Portal4U'), toggle),
     tabsFor(me.role).map(([key, label]) => [
       el('a', { href: `#/${key}`, 'data-tab': key, title: label }, icon(key), el('span', { class: 'label' }, label)),
       key === 'locations' ? el('div', { class: 'nav-sub', id: 'nav-locations' }) : null,
@@ -553,7 +553,7 @@ async function pageScreens(page) {
           updatable.length ? el('button', {
             class: 'btn',
             onclick: () => confirmDialog(`Update ${updatable.length} screen${updatable.length === 1 ? '' : 's'}?`,
-              `They get Kiosk Player ${updatable[0].app.latest.version} at their next check-in. Each closes for a few seconds while it installs.`, 'Update',
+              `They get Portal4U Player ${updatable[0].app.latest.version} at their next check-in. Each closes for a few seconds while it installs.`, 'Update',
               () => attempt(async () => {
                 const { started } = await api('POST', 'api/devices/update-all');
                 toast(`${started} screen${started === 1 ? '' : 's'} updating`);
@@ -563,7 +563,7 @@ async function pageScreens(page) {
           el('button', { class: 'btn primary', onclick: () => addScreenDialog(playlists, devices, draw) }, '+ Add by code'))),
       waiting.length ? waitingCard(waiting, manySites, playlists, devices, draw) : null,
       devices.length === 0
-        ? el('div', { class: 'empty' }, 'No screens yet. Open Kiosk Player on a TV and choose “Find my server automatically”; it then appears here under “New screens waiting”.')
+        ? el('div', { class: 'empty' }, 'No screens yet. Open Portal4U Player on a TV and choose “Find my server automatically”; it then appears here under “New screens waiting”.')
         : [...groups.entries()].map(([group, list]) => [
           groupHead(group, list),
           el('div', { class: 'grid' }, list.map((d) => screenCard(d, playlists, devices, draw))),
@@ -592,9 +592,9 @@ function waitingCard(waiting, manySites, playlists, devices, redraw) {
   );
 }
 
-// A screen Kiosk Player turns itself: Android doesn't know, so its on-screen keyboard comes up sideways (0.12.1).
+// A screen Portal4U Player turns itself: Android doesn't know, so its on-screen keyboard comes up sideways (0.12.1).
 const TURNED_BY_APP = ['portrait_right', 'portrait_left', 'landscape_flipped'];
-const TURNED_KEYBOARD_NOTE = 'Kiosk Player turns this screen’s picture, but Android’s on-screen keyboard can’t be turned and will appear sideways. For typing on the web page, turn the screen in Android’s own display settings (Settings → Display → rotation) and set How the screen is mounted to Portrait, already upright (or Landscape).';
+const TURNED_KEYBOARD_NOTE = 'Portal4U Player turns this screen’s picture, but Android’s on-screen keyboard can’t be turned and will appear sideways. For typing on the web page, turn the screen in Android’s own display settings (Settings → Display → rotation) and set How the screen is mounted to Portrait, already upright (or Landscape).';
 
 /** What an Android screen said about itself, when it matters for a Web Kiosk (0.12.0). */
 function webKioskWarning(d, { turned = true } = {}) {
@@ -643,13 +643,13 @@ function screenCard(d, playlists, devices, redraw) {
       el('button', { class: 'btn text small', onclick: () => screenForm({ device: d, site: d.site, playlists, devices, onDone: redraw }) }, 'Edit'),
       el('button', {
         class: 'btn text small',
-        title: d.can_screenshot ? 'See what this screen shows right now' : `Needs ${d.kind === 'browser' ? 'Kiosk Browser' : 'Kiosk Player'} 0.13.0 or newer`,
+        title: d.can_screenshot ? 'See what this screen shows right now' : `Needs ${d.kind === 'browser' ? 'Portal4U Kiosk' : 'Portal4U Player'} 0.13.0 or newer`,
         disabled: !d.can_screenshot,
         onclick: () => screenshotDialog(d),
       }, icon('camera', 16), 'See screen'),
       el('button', {
         class: 'btn text small',
-        title: d.can_restart ? '' : `Needs ${d.kind === 'browser' ? 'Kiosk Browser' : 'Kiosk Player'} 0.13.0 or newer`,
+        title: d.can_restart ? '' : `Needs ${d.kind === 'browser' ? 'Portal4U Kiosk' : 'Portal4U Player'} 0.13.0 or newer`,
         disabled: !d.can_restart || jobRunning(d.restart),
         onclick: () => restartDialog(d, redraw),
       }, icon('power', 16), 'Restart'),
@@ -716,7 +716,7 @@ function updateText(job, d) {
       case 'waiting': return tonight
         ? 'Updates by itself outside working hours (overnight). Press Update app to do it now.'
         : 'Waiting for the PC. It checks in about once a minute.';
-      case 'downloading': return `Downloading Kiosk Browser ${version}…`;
+      case 'downloading': return `Downloading Portal4U Kiosk ${version}…`;
       case 'waiting_for_install': return tonight
         ? 'Downloaded. Installs by itself outside working hours (overnight). Press Update app to do it now.'
         : 'Downloaded. Installs as soon as nobody is using the kiosk.';
@@ -727,7 +727,7 @@ function updateText(job, d) {
   }
   switch (job.step) {
     case 'waiting': return 'Waiting for the screen. It checks in about once a minute.';
-    case 'downloading': return `Downloading Kiosk Player ${version}…`;
+    case 'downloading': return `Downloading Portal4U Player ${version}…`;
     case 'waiting_for_install': return `Waiting for someone to press Install on the TV.${d.app.android_sdk && d.app.android_sdk < 31 ? ` This TV runs ${androidName(d.app.android_sdk)}, which asks every time.` : ''}`;
     case 'installing': return 'Installing. The player closes for a few seconds and reopens by itself.';
     case 'done': return `Updated to ${job.version || version}.`;
@@ -741,18 +741,18 @@ function appUpdateHint(d) {
   if (d.kind === 'browser') {
     // Windows PCs (0.13.0): older ones are updated by hand once, newer ones by themselves.
     if (d.app_version && !versionAtLeast(d.app_version, '0.13.0')) {
-      return el('div', { class: 'meta' }, 'Install Kiosk Browser 0.13.0 or newer on this PC by hand once (uninstall the old one first); after that it updates itself overnight.');
+      return el('div', { class: 'meta' }, 'Install Portal4U Kiosk 0.13.0 or newer on this PC by hand once (uninstall the old one first); after that it updates itself overnight.');
     }
     if (!app || !app.latest || !app.update_available || jobRunning(app.update)) return null;
     return el('div', { class: 'meta' }, `Update available: ${d.app_version} → ${app.latest.version} (installs by itself overnight)`);
   }
   if (!app || !app.latest || jobRunning(app.update)) return null;
   if (app.version_code == null) {
-    return d.app_version ? el('div', { class: 'meta' }, `Install Kiosk Player ${app.latest.version} on this TV by hand once; after that, updates come from here.`) : null;
+    return d.app_version ? el('div', { class: 'meta' }, `Install Portal4U Player ${app.latest.version} on this TV by hand once; after that, updates come from here.`) : null;
   }
   if (!app.update_available) return null;
   if (app.can_install_apps === false) {
-    return el('div', { class: 'warn' }, 'Can’t update from here yet: on the TV, allow Kiosk Player under Settings → Apps → Special app access → Install unknown apps.');
+    return el('div', { class: 'warn' }, 'Can’t update from here yet: on the TV, allow Portal4U Player under Settings → Apps → Special app access → Install unknown apps.');
   }
   return el('div', { class: 'meta' }, `Update available: ${d.app_version || 'this app'} → ${app.latest.version}`,
     app.android_sdk >= 31 ? ' (installs by itself on Android 12 and newer, after the first time)' : ' (someone presses Install on the TV)');
@@ -803,14 +803,14 @@ function restartDialog(d, onDone) {
     el('div', { class: 'list' },
       el('div', { class: 'list-row' },
         el('div', {}, el('strong', {}, 'Restart app'),
-          el('div', { class: 'meta' }, `Closes ${isPc ? 'Kiosk Browser' : 'Kiosk Player'} and opens it again. Fixes most frozen or stuck screens. Back in a few seconds.`)),
+          el('div', { class: 'meta' }, `Closes ${isPc ? 'Portal4U Kiosk' : 'Portal4U Player'} and opens it again. Fixes most frozen or stuck screens. Back in a few seconds.`)),
         el('button', { class: 'btn primary small', style: 'white-space:nowrap', onclick: () => { dialog.close(); start('app'); } }, 'Restart app')),
       el('div', { class: 'list-row' },
         el('div', {}, el('strong', {}, isPc ? 'Restart PC' : 'Restart device'),
           el('div', { class: 'meta' }, d.can_restart_device
             ? `Restarts the whole ${isPc ? 'PC' : 'device'}, like switching it off and on. Takes a minute or two.`
             : isPc
-              ? 'Not available: Windows didn’t allow Kiosk Browser to restart this PC.'
+              ? 'Not available: Windows didn’t allow Portal4U Kiosk to restart this PC.'
               : 'Not available on this screen: Android only lets apps restart the whole device on some boxes. Unplug it instead.')),
         el('button', { class: 'btn text small', style: 'white-space:nowrap', disabled: !d.can_restart_device, onclick: () => { dialog.close(); start('device'); } },
           isPc ? 'Restart PC' : 'Restart device'))),
@@ -893,7 +893,7 @@ function addScreenDialog(playlists, devices, onDone) {
       },
     },
     el('h2', {}, 'Add a screen'),
-    el('p', { class: 'sub' }, 'Open Kiosk Player on the TV. Type the code it shows under the QR code.'),
+    el('p', { class: 'sub' }, 'Open Portal4U Player on the TV. Type the code it shows under the QR code.'),
     el('label', { class: 'field' }, 'Code on the TV', input),
     el('div', { class: 'dialog-actions' },
       el('button', { type: 'button', class: 'btn text', onclick: () => dialog.close() }, 'Cancel'),
@@ -943,15 +943,15 @@ async function screenForm({ code, device, kind = device?.kind, site = null, moun
       drawExtras();
     };
     let redrawMode = () => {}; // set below, once the Web Kiosk part exists
-    // Turning the picture upside down needs Kiosk Player 0.5.0 or newer on the TV.
+    // Turning the picture upside down needs Portal4U Player 0.5.0 or newer on the TV.
     const cantFlip = Boolean(device) && device.can_flip === false;
-    // Following the screen needs Kiosk Player 0.12.1 or newer that has reported its screen (0.12.1).
+    // Following the screen needs Portal4U Player 0.12.1 or newer that has reported its screen (0.12.1).
     const followNote = () => {
       if (kind === 'browser') return 'Windows screens are turned in Windows itself (Settings → System → Display).';
-      if (!canFollow) return 'Needs Kiosk Player 0.12.1 or newer on this screen, and the screen to have checked in.';
+      if (!canFollow) return 'Needs Portal4U Player 0.12.1 or newer on this screen, and the screen to have checked in.';
       const sensor = device?.rotation_sensor === true ? 'has a rotation sensor, so turning it switches the playlist'
         : device?.rotation_sensor === false ? 'no rotation sensor: follows Android’s own display setting' : 'follows Android’s rotation';
-      return `Now ${SHAPES[reported] || 'unknown'} · ${sensor}. Kiosk Player turns nothing itself.`;
+      return `Now ${SHAPES[reported] || 'unknown'} · ${sensor}. Portal4U Player turns nothing itself.`;
     };
     const mountChoices = el('div', { class: 'choices' }, Object.entries(MOUNTINGS).map(([key, m]) => {
       const off = (key === 'landscape_flipped' && cantFlip && mounting !== key) || (key === 'follow' && !canFollow && mounting !== key);
@@ -960,7 +960,7 @@ async function screenForm({ code, device, kind = device?.kind, site = null, moun
         el('input', { type: 'radio', name: 'mounting', value: key, checked: mounting === key, disabled: off, onchange: () => { mounting = key; updateWarning(); redrawMode(); } }),
         el('span', {}, mountIcon(key, 26), ' ', m.label,
           hint ? [el('br'), el('span', { class: 'meta' }, hint)] : null,
-          off && key === 'landscape_flipped' ? [el('br'), el('span', { class: 'meta' }, `Needs Kiosk Player 0.5.0 or newer; this TV has ${device.app_version || 'an older version'}.`)] : null));
+          off && key === 'landscape_flipped' ? [el('br'), el('span', { class: 'meta' }, `Needs Portal4U Player 0.5.0 or newer; this TV has ${device.app_version || 'an older version'}.`)] : null));
     }));
     const autoMeta = el('span', { class: 'meta' });
     // Automatic first. Then any playlist can be chosen for just this screen (an override): the
@@ -996,7 +996,7 @@ async function screenForm({ code, device, kind = device?.kind, site = null, moun
       el('label', { class: 'choice' }, autoInput, el('span', {}, el('strong', {}, 'Automatic'), el('br'), autoMeta)),
       extraBox);
     updateWarning();
-    // A Windows Kiosk Browser: the page customers use, and its rules.
+    // A Windows Portal4U Kiosk: the page customers use, and its rules.
     // Video Kiosk or Web Kiosk (0.12.0). A Windows PC starts as a Web Kiosk, an Android screen as a Video Kiosk.
     const isBrowser = kind === 'browser';
     let screenMode = device?.screen_mode || (isBrowser ? 'web' : 'video');
@@ -1034,14 +1034,14 @@ async function screenForm({ code, device, kind = device?.kind, site = null, moun
       turnedNote.hidden = !(screenMode === 'web' && !isBrowser && TURNED_BY_APP.includes(mounting));
       pinHint.textContent = screenMode === 'web'
         ? 'Staff: tap the top-left corner 5 times quickly, then type the PIN, to leave the kiosk.'
-        : `Staff: tap the top-left corner 5 times quickly, then type the PIN, to open ${isBrowser ? 'the staff menu' : 'Kiosk Player’s settings'} on a touch screen. Without a PIN, touches do nothing.`;
+        : `Staff: tap the top-left corner 5 times quickly, then type the PIN, to open ${isBrowser ? 'the staff menu' : 'Portal4U Player’s settings'} on a touch screen. Without a PIN, touches do nothing.`;
     };
     const modeChoices = el('div', { class: 'choices' }, Object.entries(MODES).map(([key, m]) => {
       const off = key === 'web' && !canWeb && screenMode !== 'web';
       return el('label', { class: `choice${off ? ' disabled' : ''}` },
         el('input', { type: 'radio', name: 'screen-mode', value: key, checked: screenMode === key, disabled: off, onchange: () => { screenMode = key; drawMode(); } }),
         el('span', {}, el('strong', {}, m.label), el('br'), el('span', { class: 'meta' }, m.hint),
-          off ? [el('br'), el('span', { class: 'meta' }, `Needs Kiosk Player 0.12.0 or newer; this screen has ${device?.app_version || 'an older version'}. Update it first.`)] : null));
+          off ? [el('br'), el('span', { class: 'meta' }, `Needs Portal4U Player 0.12.0 or newer; this screen has ${device?.app_version || 'an older version'}. Update it first.`)] : null));
     }));
     const browserFields = el('div', { class: 'field', style: 'display:flex;flex-direction:column;gap:10px' },
       el('strong', {}, 'What this screen does'), modeChoices, webOnly, turnedNote,
@@ -1079,7 +1079,7 @@ async function screenForm({ code, device, kind = device?.kind, site = null, moun
     el('div', { class: 'field' }, el('strong', {}, 'How the screen is mounted'), mountChoices,
       el('span', { class: 'meta' }, kind === 'browser'
         ? 'This picks its Landscape or Portrait playlist. Turn a Windows screen in Windows itself: Settings → System → Display → Display orientation.'
-        : 'Pick the way the top of the picture should point. Kiosk Player turns the picture to match, because most TV boxes send a landscape picture. If the display already shows its own menus upright on a tall screen, pick Portrait, already upright: nothing is turned.')),
+        : 'Pick the way the top of the picture should point. Portal4U Player turns the picture to match, because most TV boxes send a landscape picture. If the display already shows its own menus upright on a tall screen, pick Portrait, already upright: nothing is turned.')),
     el('div', { class: 'field' }, el('strong', {}, 'Playlist'), playlistChoices, extraHint),
     warning,
     browserFields,
@@ -1433,9 +1433,9 @@ async function pageLibrary(page) {
             }),
           }, icon('calendar')),
           el('button', {
-            class: 'btn icon', 'aria-label': `Remove ${m.filename} from Kiosk`, title: 'Remove from Kiosk',
-            onclick: () => confirmDialog(`Remove ${m.filename} from Kiosk?`, 'It leaves the library, every playlist and every screen. It stays in Google Drive, and you can restore it from “Expired and removed”.', 'Remove',
-              () => attempt(async () => { await api('DELETE', `api/media/${m.id}`); toast(`${m.filename} removed from Kiosk. Google Drive still has it.`); await load(); })),
+            class: 'btn icon', 'aria-label': `Remove ${m.filename} from Portal4U`, title: 'Remove from Portal4U',
+            onclick: () => confirmDialog(`Remove ${m.filename} from Portal4U?`, 'It leaves the library, every playlist and every screen. It stays in Google Drive, and you can restore it from “Expired and removed”.', 'Remove',
+              () => attempt(async () => { await api('DELETE', `api/media/${m.id}`); toast(`${m.filename} removed from Portal4U. Google Drive still has it.`); await load(); })),
           }, icon('trash'))))),
       ]),
       removed.length ? el('div', { class: 'removed' },
@@ -1444,7 +1444,7 @@ async function pageLibrary(page) {
           onclick: () => { showRemoved = !showRemoved; draw(); },
         }, `${showRemoved ? '▾' : '▸'} Expired and removed · ${removed.length}`),
         showRemoved ? [
-          el('p', { class: 'meta', style: 'margin:4px 4px 8px' }, 'These are still in Google Drive, but not in Kiosk. Restore one to use it again.'),
+          el('p', { class: 'meta', style: 'margin:4px 4px 8px' }, 'These are still in Google Drive, but not in Portal4U. Restore one to use it again.'),
           el('div', { class: 'list' }, removed.map((m) => el('div', { class: 'list-row' },
             thumb(m.type, m.orientation),
             el('div', { class: 'grow' }, el('div', { class: 'name' }, m.filename),
@@ -1475,7 +1475,7 @@ async function pageLibrary(page) {
   // Files come from Google Drive only: this card says where to put them.
   const howTo = el('div', { class: 'card' },
     el('strong', {}, 'Add files in Google Drive'),
-    el('div', { class: 'meta' }, 'Put .mp4 videos (up to 4K) and .jpg, .png, .webp pictures in the Signage folder in Google Drive, then press Sync with Drive. Kiosk also checks the folder by itself every 5 minutes.'));
+    el('div', { class: 'meta' }, 'Put .mp4 videos (up to 4K) and .jpg, .png, .webp pictures in the Signage folder in Google Drive, then press Sync with Drive. Portal4U also checks the folder by itself every 5 minutes.'));
 
   fill(page,
     el('div', { class: 'page-head' },
@@ -1762,7 +1762,7 @@ function resetPasswordDialog(user, onDone) {
       },
     },
     el('h2', {}, `New password for ${user.username}`),
-    el('p', { class: 'meta', style: 'margin:0' }, 'At least 8 characters. Tell them the new password yourself; Kiosk doesn’t send it anywhere.'),
+    el('p', { class: 'meta', style: 'margin:0' }, 'At least 8 characters. Tell them the new password yourself; Portal4U doesn’t send it anywhere.'),
     pw.field, problem,
     el('div', { class: 'dialog-actions' },
       el('button', { type: 'button', class: 'btn text', onclick: () => dialog.close() }, 'Cancel'),
@@ -1839,8 +1839,8 @@ async function pageUsers(page) {
     const hint = () => {
       const value = email.value.trim().toLowerCase();
       googleHint.textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-        ? `They’ll sign in with “Sign in with Google” on the dashboard. Kiosk makes their username from the address (usually the address itself). No password needed; you can give them one later for the phone app.`
-        : 'No password needed: they sign in with “Sign in with Google” on the dashboard. Kiosk makes their username from the address. You can give them a password later for the phone app.';
+        ? `They’ll sign in with “Sign in with Google” on the dashboard. Portal4U makes their username from the address (usually the address itself). No password needed; you can give them one later for the phone app.`
+        : 'No password needed: they sign in with “Sign in with Google” on the dashboard. Portal4U makes their username from the address. You can give them a password later for the phone app.';
     };
     email.addEventListener('input', hint);
     hint();
@@ -1856,7 +1856,7 @@ async function pageUsers(page) {
 
     fill(page,
       el('div', { class: 'page-head' }, el('div', {}, el('h1', {}, 'Users'),
-        el('p', { class: 'sub' }, 'Who may use this web page and the Kiosk Admin phone app. Add someone by their Google account, or give them a username and password.'))),
+        el('p', { class: 'sub' }, 'Who may use this web page and the Portal4U Admin phone app. Add someone by their Google account, or give them a username and password.'))),
       method === 'google' && !googleReady ? el('div', { class: 'card note-card', role: 'status' },
         'Google sign-in isn’t set up yet, so people added by Google account can’t sign in until it is. ',
         el('a', { href: '#/settings' }, 'Set it up in Settings → Public dashboard'), '.') : null,
@@ -1894,7 +1894,7 @@ async function pageUsers(page) {
             el('label', { class: 'field', for: 'new-username' }, 'Username', username),
             pw.field,
             el('label', { class: 'field', for: 'new-user-role' }, 'Role', role)),
-          el('span', { class: 'meta' }, 'The password needs at least 8 characters. Kiosk keeps it scrambled and can’t show it again, so note it down for them. Add a Google account later for the public dashboard.'),
+          el('span', { class: 'meta' }, 'The password needs at least 8 characters. Portal4U keeps it scrambled and can’t show it again, so note it down for them. Add a Google account later for the public dashboard.'),
         ],
       problem,
       el('div', {}, el('button', { class: 'btn primary' }, 'Add user'))),
@@ -1963,8 +1963,8 @@ function soundCard(s, redraw) {
 // ---------- Settings → Public dashboard (0.8.0) ----------
 
 const PUBLIC_STATES = {
-  off: { chip: 'offline', label: 'Off', text: 'Switch on “Public dashboard” in the Kiosk add-on’s Configuration tab (in Home Assistant), with a Tailscale auth key, then restart the add-on.' },
-  unavailable: { chip: 'offline', label: 'Not available', text: 'Available when Kiosk runs as the Home Assistant add-on.' },
+  off: { chip: 'offline', label: 'Off', text: 'Switch on “Public dashboard” in the Portal4U add-on’s Configuration tab (in Home Assistant), with a Tailscale auth key, then restart the add-on.' },
+  unavailable: { chip: 'offline', label: 'Not available', text: 'Available when Portal4U runs as the Home Assistant add-on.' },
   starting: { chip: 'attention', label: 'Starting', text: 'Tailscale is starting inside the add-on. This takes up to a minute.' },
   needs_key: { chip: 'attention', label: 'Needs a key', text: null },
   login_failed: { chip: 'offline', label: 'Key refused', text: null },
@@ -2065,7 +2065,7 @@ function relayCard(r, relays, devices, redraw) {
       el('span', { class: `chip ${st.chip}` }, st.label)),
     el('div', { style: 'display:flex;flex-direction:column;gap:4px' },
       piece(r.paired.control, 'Home Assistant integration'),
-      piece(r.paired.proxy, 'Kiosk add-on')),
+      piece(r.paired.proxy, 'Portal4U add-on')),
     el('div', { class: 'meta' }, r.connected ? `Home Assistant connected now${r.last_version ? ` · version ${r.last_version}` : ''}`
       : r.last_seen_at ? `Last heard from ${timeAgo(r.last_seen_at)}${r.last_version ? ` · version ${r.last_version}` : ''}` : 'Never connected'),
     r.pairing ? el('div', { class: 'note', style: 'margin:0' },
@@ -2143,8 +2143,8 @@ function pairingCodeDialog(relay, code, expiresAt, onDone) {
       el('div', { class: 'code', 'aria-label': `Pairing code ${code.split('').join(' ')}` }, code),
       el('button', { class: 'btn small', onclick: () => navigator.clipboard?.writeText(code).then(() => toast('Code copied')) }, 'Copy code'),
       el('ol', { style: 'margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px' },
-        el('li', {}, el('strong', {}, 'Kiosk Player integration: '), 'install it from HACS (custom repository hybrid87sg/kiosk-player-ha), then Settings → Devices & services → Add integration → Kiosk Player. Enter this main server’s address and the code.'),
-        el('li', {}, el('strong', {}, 'Kiosk add-on (relay mode): '), 'its Configuration tab → Pairing code. Save and restart the add-on.')),
+        el('li', {}, el('strong', {}, 'Portal4U Player integration: '), 'install it from HACS (custom repository hybrid87sg/kiosk-player-ha), then Settings → Devices & services → Add integration → Portal4U Player. Enter this main server’s address and the code.'),
+        el('li', {}, el('strong', {}, 'Portal4U add-on (relay mode): '), 'its Configuration tab → Pairing code. Save and restart the add-on.')),
       el('p', { class: 'meta', style: 'margin:0' }, 'The code isn’t shown again; you can always make a new one.'),
       el('div', { class: 'dialog-actions' }, el('button', { class: 'btn primary', onclick: () => dialog.close() }, 'Done')));
   });
@@ -2179,7 +2179,7 @@ function editRelayDialog(r, onDone) {
 }
 
 function revokeDialog(r, onDone) {
-  const labels = { control: 'Home Assistant integration', proxy: 'Kiosk add-on' };
+  const labels = { control: 'Home Assistant integration', proxy: 'Portal4U add-on' };
   openDialog((dialog) => el('div', { class: 'dialog-body' },
     el('h2', {}, `Revoke a credential of ${r.name}`),
     el('p', { class: 'sub' }, 'A revoked credential stops working straight away. That piece of the relay then needs a new pairing code.'),
@@ -2371,13 +2371,13 @@ async function pageSettings(page) {
     const notifyResult = el('span', { class: 'meta' });
     const chosen = new Set(s.notifications.targets);
     fill(page,
-      el('div', { class: 'page-head' }, el('div', {}, el('h1', {}, 'Settings'), el('p', { class: 'sub' }, `Kiosk server ${s.version}`))),
+      el('div', { class: 'page-head' }, el('div', {}, el('h1', {}, 'Settings'), el('p', { class: 'sub' }, `Portal4U server ${s.version}`))),
 
       el('div', { class: 'card', style: 'display:flex;flex-direction:column;gap:12px;margin-bottom:16px' },
         el('h2', { class: 'row', style: 'gap:8px' }, icon('bell', 20), 'Notifications'),
         el('p', { class: 'meta', style: 'margin:0' }, 'Home Assistant tells the devices you tick when a screen has been offline for 5 minutes during its location’s working hours, and again when it’s back.'),
         !notify
-          ? el('p', { class: 'note' }, 'Available when Kiosk runs as a Home Assistant add-on.')
+          ? el('p', { class: 'note' }, 'Available when Portal4U runs as a Home Assistant add-on.')
           : notify.error
             ? el('p', { class: 'error' }, notify.error)
             : [

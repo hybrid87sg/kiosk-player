@@ -1,11 +1,11 @@
 {
   "name": "kiosk-browser",
   "productName": "Kiosk Browser",
-  "version": "0.13.1",
-  "description": "Kiosk Signage for Windows: plays a screen's playlist while idle, and shows a web page customers can use on touch.",
+  "version": "0.14.0",
+  "description": "Portal4U Kiosk for Windows: plays a screen's playlist while idle, and shows a web page customers can use on touch.",
   "main": "src/main.js",
   "private": true,
-  "author": "Kiosk Signage",
+  "author": "Portal4U",
   "scripts": {
     "start": "electron .",
     "test": "node --test --test-timeout=120000 test/*.test.js",
@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.kiosk.browser",
     "productName": "Kiosk Browser",
-    "artifactName": "KioskBrowser-Setup-${version}.${ext}",
+    "artifactName": "Portal4U-Kiosk-Setup-${version}.${ext}",
     "files": [
       "src/**/*",
       "package.json"
@@ -41,14 +41,16 @@
       "category": "public.app-category.business",
       "icon": "build/icon.png",
       "identity": "-",
-      "artifactName": "KioskBrowser-mac-test-${version}-${arch}.${ext}"
+      "extendInfo": { "CFBundleDisplayName": "Portal4U Kiosk" },
+      "artifactName": "Portal4U-Kiosk-mac-test-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
       "runAfterFinish": true,
-      "shortcutName": "Kiosk Browser"
+      "shortcutName": "Portal4U Kiosk",
+      "uninstallDisplayName": "Portal4U Kiosk"
     }
   }
 }

@@ -68,7 +68,7 @@ enum class MediaType {
 data class ServerConfig(
     /** "password" from server 0.6.0 on: sign in with a username and password. Null on older servers. */
     @SerialName("sign_in") val signIn: String? = null,
-    /** "kiosk-signage" for a Kiosk server; used when a TV searches the network. */
+    /** "kiosk-signage" for a Portal4U server; used when a TV searches the network. */
     val kind: String? = null,
     /** "main" (manages everything) or "relay" (passes one site's TVs to the main server). */
     val role: String? = null,
@@ -97,11 +97,11 @@ data class Media(
     @SerialName("playback_warning") val playbackWarning: String? = null,
     /** When the file starts showing on screens (unix ms); null = straight away. */
     @SerialName("starts_at") val startsAt: Long? = null,
-    /** When the file leaves Kiosk and every screen (unix ms); null = never. Google Drive keeps it. */
+    /** When the file leaves Portal4U and every screen (unix ms); null = never. Google Drive keeps it. */
     @SerialName("expires_at") val expiresAt: Long? = null,
 )
 
-/** A file taken out of Kiosk (it expired, or someone removed it). It's still in Google Drive. */
+/** A file taken out of Portal4U (it expired, or someone removed it). It's still in Google Drive. */
 @Serializable
 data class RemovedMedia(
     val id: Long,
@@ -333,7 +333,7 @@ data class PlayerPlaylist(
     val mounting: Mounting get() = mountingOf(orientation, flipped)
 }
 
-/** A Web Kiosk's page and rules (0.12.0), the same settings the Windows Kiosk Browser uses. */
+/** A Web Kiosk's page and rules (0.12.0), the same settings the Windows Portal4U Kiosk uses. */
 @Serializable
 data class WebKioskSettings(
     val url: String? = null,

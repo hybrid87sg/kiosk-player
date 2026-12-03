@@ -1,7 +1,7 @@
 // The Android project: one shared module and two apps.
 //   core    plain Kotlin: data shapes, talking to the server, and Demo mode data
-//   admin   Kiosk Admin, the phone app
-//   player  Kiosk Player, the Android TV app
+//   admin   Portal4U Admin, the phone app
+//   player  Portal4U Player, the Android TV app
 
 pluginManagement {
     repositories {

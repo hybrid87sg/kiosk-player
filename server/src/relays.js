@@ -236,7 +236,7 @@ function createRelays({ db, log = () => {}, ownSite = '', now = () => Date.now()
     if (!cred || cred.revoked_at) return { status: 401, error: 'Relay credential not valid. Pair this relay again.' };
     const relay = findRelay(cred.relay_id);
     if (!relay) return { status: 401, error: 'Relay credential not valid. Pair this relay again.' };
-    if (relay.status === 'disabled') return { status: 403, error: 'This relay is disabled on the main Kiosk server.' };
+    if (relay.status === 'disabled') return { status: 403, error: 'This relay is disabled on the main Portal4U server.' };
     if (!allowedKinds.includes(cred.kind)) return { status: 403, error: 'This credential can’t be used for that.' };
     const t = now();
     // A rotated credential's first use retires the one it replaced.

@@ -1,5 +1,5 @@
-// The real Kiosk Browser app (Electron), driven like a customer and a member of staff would,
-// against the real Kiosk server and a pretend customer website. Runs on Windows in CI, and on
+// The real Portal4U Kiosk app (Electron), driven like a customer and a member of staff would,
+// against the real Portal4U server and a pretend customer website. Runs on Windows in CI, and on
 // Linux with a virtual display (xvfb-run). Run: npm run e2e
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -26,7 +26,7 @@ const until = async (check, ms = 15000, what = 'condition') => {
 async function main() {
   const cleanup = [];
   try {
-    // The Kiosk server, with one picture in the library.
+    // The Portal4U server, with one picture in the library.
     const google = createFakeGoogle();
     const png = fs.readFileSync(path.join(__dirname, 'fixtures', 'promo.png'));
     google.addFile('promo.png', 'image/png', png, { width: 320, height: 180 });
@@ -79,7 +79,7 @@ async function main() {
     };
 
     step('setup: connect to the server and show a pairing code');
-    await win.waitForSelector('h1:has-text("Kiosk Browser")');
+    await win.waitForSelector('h1:has-text("Portal4U Kiosk")');
     await win.fill('.address', base.replace('http://', ''));
     await win.click('button:text-is("Connect")');
     const code = (await (await win.waitForSelector('.code')).textContent()).replace('-', '');
@@ -175,7 +175,7 @@ async function main() {
     for (const k of ['1', '1', '1', '1', 'OK']) await win.click(`.keypad button:text-is("${k}")`);
     await win.waitForSelector('text=That PIN isn’t right');
     for (const k of ['2', '4', '6', '8', 'OK']) await win.click(`.keypad button:text-is("${k}")`);
-    await win.waitForSelector('text=Quit Kiosk Browser');
+    await win.waitForSelector('text=Quit Portal4U Kiosk');
 
     step('set to Video Kiosk on the dashboard: no invitation to touch, and a touch does nothing');
     await call('PATCH', `/api/devices/${device.id}`, { token: boss, json: { screen_mode: 'video' } });
@@ -189,9 +189,9 @@ async function main() {
     for (let i = 0; i < 5; i++) await win.mouse.click(20, 20);
     await win.waitForSelector('text=Staff PIN');
     for (const k of ['2', '4', '6', '8', 'OK']) await win.click(`.keypad button:text-is("${k}")`);
-    await win.waitForSelector('text=Quit Kiosk Browser');
+    await win.waitForSelector('text=Quit Portal4U Kiosk');
     const closed = new Promise((r) => app.process().once('exit', r));
-    await win.click('text=Quit Kiosk Browser');
+    await win.click('text=Quit Portal4U Kiosk');
     await Promise.race([closed, new Promise((_, rej) => setTimeout(() => rej(new Error('the app didn’t quit')), 10000))]);
     console.log('All checks passed.');
   } finally {

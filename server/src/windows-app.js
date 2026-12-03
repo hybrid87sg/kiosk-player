@@ -1,8 +1,8 @@
-// The Windows Kiosk Browser installer that goes with this server's version (0.13.0), so
+// The Windows Portal4U Kiosk installer that goes with this server's version (0.13.0), so
 // PCs can update themselves from here: they only ever talk to this server, never GitHub.
 //
 // The installer is too big to carry in the add-on, so the server fetches it once from the
-// GitHub release of its own version (KioskBrowser-Setup-<version>.exe), checks it against
+// GitHub release of its own version (Portal4U-Kiosk-Setup-<version>.exe), checks it against
 // the fingerprint (sha256) GitHub lists for that file, and keeps it in its data folder.
 // A release's Windows installer is built last, a few minutes after the add-on: until then
 // it's simply "not ready yet" and is tried again later.
@@ -16,7 +16,7 @@ const RETRY_AFTER_MS = 30 * 60 * 1000; // after a failed or too-early try
 const MAX_BYTES = 400 * 1024 * 1024;
 
 function createWindowsApp({ dir, version, repo = 'hybrid87sg/kiosk-player', fetchImpl = fetch, log = () => {}, now = () => Date.now() }) {
-  const name = `KioskBrowser-Setup-${version}.exe`;
+  const name = `Portal4U-Kiosk-Setup-${version}.exe`;
   const file = path.join(dir, name);
   const infoFile = path.join(dir, `${name}.json`);
   let ready = null; // { version, size, sha256, file }
@@ -33,7 +33,7 @@ function createWindowsApp({ dir, version, repo = 'hybrid87sg/kiosk-player', fetc
   function removeOld() {
     try {
       for (const f of fs.readdirSync(dir)) {
-        if (f.startsWith('KioskBrowser-Setup-') && !f.startsWith(name)) fs.rmSync(path.join(dir, f), { force: true });
+        if ((f.startsWith('Portal4U-Kiosk-Setup-') || f.startsWith('KioskBrowser-Setup-')) && !f.startsWith(name)) fs.rmSync(path.join(dir, f), { force: true });
       }
     } catch { /* nothing there */ }
   }
@@ -96,12 +96,12 @@ function createWindowsApp({ dir, version, repo = 'hybrid87sg/kiosk-player', fetc
         .then((got) => {
           ready = got;
           problem = null;
-          log(`Windows Kiosk Browser ${version} is ready to send to PCs`);
+          log(`Windows Portal4U Kiosk ${version} is ready to send to PCs`);
           return got;
         })
         .catch((err) => {
           problem = err.message;
-          log(`Windows Kiosk Browser ${version}: not available yet (${err.message})`);
+          log(`Windows Portal4U Kiosk ${version}: not available yet (${err.message})`);
           return null;
         })
         .finally(() => { fetching = null; });

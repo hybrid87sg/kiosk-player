@@ -1,8 +1,8 @@
-# Kiosk Player for Home Assistant
+# Portal4U Player for Home Assistant
 
-Shows the Kiosk Signage screens at this site in Home Assistant, and lets automations change
+Shows the Portal4U screens at this site in Home Assistant, and lets automations change
 what they play. It is for a **relay**: a Home Assistant at one of your sites, paired with the
-main Kiosk server (the Home Assistant that runs the Kiosk Signage add-on in main mode).
+main Portal4U server (the Home Assistant that runs the Portal4U add-on in main mode).
 
 The code is developed in [hybrid87sg/kiosk-player](https://github.com/hybrid87sg/kiosk-player);
 this repository holds the published copies for HACS.
@@ -29,20 +29,20 @@ TVs check in about once a minute, so a change reaches the screen within a minute
 
 ## Needs
 
-- The main Kiosk server (Kiosk Signage add-on) **0.7.0 or newer**, with the relay set up under
+- The main Portal4U server (Portal4U add-on) **0.7.0 or newer**, with the relay set up under
   Settings → Home Assistant Relays. Earlier versions have no relay pairing.
 - Home Assistant 2025.1 or newer, and Tailscale (or another private network) between the sites.
 
 ## Install
 
 1. In HACS: ⋮ → **Custom repositories** → add `https://github.com/hybrid87sg/kiosk-player-ha`,
-   type **Integration**. Then find **Kiosk Player** in HACS and download it. Restart Home Assistant.
-2. On the **main** Kiosk server's web page: **Settings → Home Assistant Relays** → **Add relay**
+   type **Integration**. Then find **Portal4U Player** in HACS and download it. Restart Home Assistant.
+2. On the **main** Portal4U server's web page: **Settings → Home Assistant Relays** → **Add relay**
    (or **Pairing code** on an existing one). Note the code: it works once and for 10 minutes.
-3. Here: **Settings → Devices & services → Add integration → Kiosk Player**. Enter the main
+3. Here: **Settings → Devices & services → Add integration → Portal4U Player**. Enter the main
    server's Tailscale address (e.g. `100.101.102.103`; port 3000 is assumed) and the code.
 
-The same code also pairs this site's Kiosk add-on (relay mode): put it in the add-on's
+The same code also pairs this site's Portal4U add-on (relay mode): put it in the add-on's
 **Pairing code** option.
 
 ## Examples
@@ -53,7 +53,7 @@ Evening playlists, a promo button, offline alerts and more:
 ## If the main server stops accepting this relay
 
 If its credential is revoked or the relay is disabled on the main server, Home Assistant shows
-**Repair / Reconfigure** for Kiosk Player. Make a new pairing code on the main server and enter it.
+**Repair / Reconfigure** for Portal4U Player. Make a new pairing code on the main server and enter it.
 
 ## Privacy
 

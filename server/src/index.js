@@ -109,7 +109,7 @@ if (settings.mode === 'relay') {
   const relay = createRelay({ mainUrl, siteName: settings.siteName, dataDir: settings.dataDir, pairingCode: settings.pairingCode });
   if (!settings.pairingCode) console.log('No pairing code yet. Make one on the main server (Settings → Home Assistant Relays) and put it in this add-on\'s Configuration tab.');
   relay.listen(settings.port, '0.0.0.0', () => {
-    console.log(`Kiosk relay for site "${settings.siteName}" running on port ${settings.port}, main server ${mainUrl}`);
+    console.log(`Portal4U relay for site "${settings.siteName}" running on port ${settings.port}, main server ${mainUrl}`);
   });
   startIngress(relay);
   return;
@@ -141,7 +141,7 @@ function loadGoogleKey() {
 }
 const serviceAccountKey = loadGoogleKey();
 if (!serviceAccountKey) {
-  console.log('No Google key yet. Open Kiosk Signage → Settings → Google key and upload or paste it.');
+  console.log('No Google key yet. Open Portal4U → Settings → Google key and upload or paste it.');
 }
 
 // The public web dashboard (off unless switched on in the add-on's options). Its door listens
@@ -174,7 +174,7 @@ const app = createApp({
     : null,
   // The TV app that came with the add-on (player/), for updating screens from the dashboard.
   playerAppDir: process.env.KIOSK_PLAYER_APP_DIR || path.join(__dirname, '..', 'player'),
-  // The Windows Kiosk Browser installer of this version, fetched once from its GitHub release (0.13.0).
+  // The Windows Portal4U Kiosk installer of this version, fetched once from its GitHub release (0.13.0).
   windowsApp: createWindowsApp({ dir: path.join(settings.dataDir, 'windows-app'), version: require('../package.json').version, log: console.log }),
   transcode: {
     enabled: settings.transcodeVideos,
@@ -193,7 +193,7 @@ const server = app.listen(settings.port, '0.0.0.0', () => {
   const copies = settings.transcodeVideos
     ? `on${settings.transcode4kHevc ? ', with 4K HEVC' : ''}`
     : 'off';
-  console.log(`Kiosk server running on port ${settings.port} (data in ${settings.dataDir}, media cache ${settings.cache ? 'on' : 'off'}, playback copies ${copies}, ${settings.transcodeThreads} encode thread${settings.transcodeThreads === 1 ? '' : 's'})`);
+  console.log(`Portal4U server running on port ${settings.port} (data in ${settings.dataDir}, media cache ${settings.cache ? 'on' : 'off'}, playback copies ${copies}, ${settings.transcodeThreads} encode thread${settings.transcodeThreads === 1 ? '' : 's'})`);
 });
 
 // Home Assistant stops the add-on with SIGTERM. Kill ffmpeg so it cannot keep the CPU.

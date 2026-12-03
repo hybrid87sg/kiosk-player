@@ -29,7 +29,7 @@ class PlayerOnline(KioskPlayerEntity, BinarySensorEntity):
 
 
 class RelayConnected(KioskRelayEntity, BinarySensorEntity):
-    """On while the live connection to the main Kiosk server is open."""
+    """On while the live connection to the main Portal4U server is open."""
 
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
 

@@ -1,4 +1,4 @@
-"""Constants for the Kiosk Player integration."""
+"""Constants for the Portal4U Player integration."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ CONF_RELAY_ID = "relay_id"
 CONF_RELAY_NAME = "relay_name"
 CONF_SITE = "site"
 
-# The Kiosk server listens on this port; an address typed without one gets it.
+# The Portal4U server listens on this port; an address typed without one gets it.
 DEFAULT_PORT = 3000
 
 # The live connection brings changes as they happen; a full refresh this often is the fallback.

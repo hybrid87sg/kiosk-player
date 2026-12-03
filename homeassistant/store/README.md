@@ -1,8 +1,8 @@
-# Kiosk Signage add-ons for Home Assistant
+# Portal4U add-ons for Home Assistant
 
-This repository lets Home Assistant install the **Kiosk Signage Server** add-on
-with a few clicks. The server runs digital signage: the Kiosk Player app on your
-TVs and the Kiosk Admin app on your phone both talk to it.
+This repository lets Home Assistant install the **Portal4U Server** add-on
+with a few clicks. The server runs digital signage: the Portal4U Player app on your
+TVs and the Portal4U Admin app on your phone both talk to it.
 
 ## Install
 
@@ -14,7 +14,7 @@ TVs and the Kiosk Admin app on your phone both talk to it.
    https://github.com/hybrid87sg/kiosk-addons
    ```
 
-4. Refresh the page. Find **Kiosk Signage Server** in the store, open it and click **Install**.
+4. Refresh the page. Find **Portal4U Server** in the store, open it and click **Install**.
 5. Open the add-on's **Documentation** tab and follow the setup steps there.
 
 Home Assistant downloads the add-on ready-made, so nothing is built on your
@@ -32,5 +32,5 @@ Only the add-on's description and its documentation. The add-on itself is
 downloaded from `ghcr.io/hybrid87sg/kiosk-server`. Your Google key and your
 settings are never part of it: they stay on your own Home Assistant.
 
-The files here are produced by the Kiosk Signage release process. Please don't
+The files here are produced by the Portal4U release process. Please don't
 edit them by hand; they are replaced at the next release.

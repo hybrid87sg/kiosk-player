@@ -65,7 +65,7 @@ sealed interface PlayerUi {
     data object Loading : PlayerUi
     /** First launch: find the server, type its address, or try Demo. */
     data class Setup(val typeAddress: Boolean = false) : PlayerUi
-    /** Searching the network for the Kiosk server; [found] is null while still searching. */
+    /** Searching the network for the Portal4U server; [found] is null while still searching. */
     data class Finding(val found: List<FoundServer>?, val problem: String? = null) : PlayerUi
     data class Pairing(val code: String, val qrPayload: String, val demo: Boolean, val problem: String? = null) : PlayerUi
     data class Waiting(val name: String?, val title: String, val detail: String, val progress: Float? = null) : PlayerUi
@@ -268,7 +268,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         start()
     }
 
-    /** Searches this TV's network for the Kiosk server; connects straight away if there's just one. */
+    /** Searches this TV's network for the Portal4U server; connects straight away if there's just one. */
     fun findServer() {
         job?.cancel()
         job = viewModelScope.launch {
@@ -282,8 +282,8 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
             when (found.size) {
                 0 -> _ui.value = PlayerUi.Finding(
                     emptyList(),
-                    "No Kiosk server found on this network (${own.substringBeforeLast('.')}.x). " +
-                        "Check that the Kiosk add-on is running in Home Assistant, or type its address.",
+                    "No Portal4U server found on this network (${own.substringBeforeLast('.')}.x). " +
+                        "Check that the Portal4U add-on is running in Home Assistant, or type its address.",
                 )
                 1 -> chooseFound(found.single())
                 else -> _ui.value = PlayerUi.Finding(found)
@@ -400,7 +400,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 unreachableSince = null
             } catch (e: ApiException) {
                 when (e.status) {
-                    401 -> { // removed in Kiosk Admin: forget everything and show a new code
+                    401 -> { // removed in Portal4U Admin: forget everything and show a new code
                         repo.token = null
                         settings.token = null
                         settings.cachedPlaylist = null
@@ -505,7 +505,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         updateJob = viewModelScope.launch {
             try {
                 if (!AppUpdater.canInstall(app)) {
-                    throw UpdateException("On the TV, allow Kiosk Player under Settings → Apps → Special app access → Install unknown apps")
+                    throw UpdateException("On the TV, allow Portal4U Player under Settings → Apps → Special app access → Install unknown apps")
                 }
                 settings.updateReport = JobReport(update.id, "downloading")
                 pushStatus()
@@ -561,7 +561,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun download(playlist: PlayerPlaylist, sync: ContentSync, repo: RemotePlayerRepository, caps: DeviceCapabilities) {
         val stillOnScreen = (_ui.value as? PlayerUi.Playing)?.items?.mapNotNull { it.file }.orEmpty()
         sync.sync(playlist, stillOnScreen) { done, total ->
-            // Tell the server how far we are, so Kiosk Admin can show "Downloading 2 of 3".
+            // Tell the server how far we are, so Portal4U Admin can show "Downloading 2 of 3".
             if (done < total) {
                 viewModelScope.launch {
                     try {
@@ -622,7 +622,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
             PlayItem(it.id, it.filename, it.type, sync.fileFor(it), it.durationSeconds ?: 10, it.orientation)
         }
         _ui.value = if (items.isEmpty()) {
-            PlayerUi.Waiting(playlist.name, "Waiting for content", "Add files to this screen's playlist in Kiosk Admin.")
+            PlayerUi.Waiting(playlist.name, "Waiting for content", "Add files to this screen's playlist in Portal4U Admin.")
         } else {
             val current = _ui.value
             // Same content: keep playing without restarting, just clear the badge.
@@ -658,7 +658,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
     /** e.g. "Xiaomi MIBOX4", on the pairing screen. */
     val deviceModelName: String get() = deviceModel()
 
-    /** e.g. "Xiaomi MIBOX4", shown in Kiosk Signage while this TV waits to be added. */
+    /** e.g. "Xiaomi MIBOX4", shown in Portal4U while this TV waits to be added. */
     private fun deviceModel(): String {
         val maker = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
         return if (Build.MODEL.startsWith(Build.MANUFACTURER, ignoreCase = true)) Build.MODEL else "$maker ${Build.MODEL}"

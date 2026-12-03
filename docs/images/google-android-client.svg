@@ -13,7 +13,7 @@
 
   <text x="44" y="176" font-size="13" fill="#4A5C59">Name</text>
   <rect x="44" y="184" width="420" height="40" rx="6" fill="#FFFFFF" stroke="#7A8C88"/>
-  <text x="58" y="209" font-size="15" fill="#10201E">Kiosk Admin app</text>
+  <text x="58" y="209" font-size="15" fill="#10201E">Portal4U Admin app</text>
 
   <text x="44" y="252" font-size="13" fill="#4A5C59">Package name</text>
   <rect x="44" y="260" width="420" height="40" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>

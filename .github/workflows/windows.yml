@@ -1,7 +1,7 @@
-# The Windows "Kiosk Browser" (windows/): its tests, the whole app driven like a customer on a
-# real Windows machine, and the installer (KioskBrowser-Setup-<version>.exe).
+# The Windows "Portal4U Kiosk" (windows/): its tests, the whole app driven like a customer on a
+# real Windows machine, and the installer (Portal4U-Kiosk-Setup-<version>.exe).
 # The "Release" workflow uses this to build the installer for a release.
-name: Windows Kiosk Browser
+name: Windows Portal4U Kiosk
 
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
         # For a release, the app and its file name take the release's version
-        # (KioskBrowser-Setup-0.11.3.exe for v0.11.3), so every file in a release matches it.
+        # (Portal4U-Kiosk-Setup-0.11.3.exe for v0.11.3), so every file in a release matches it.
         run: |
           if [ -n "$RELEASE_TAG" ]; then npm run dist -- "-c.extraMetadata.version=${RELEASE_TAG#v}"; else npm run dist; fi
       - name: The installer installs silently for this Windows user, and again over itself (how updates install)
@@ -63,13 +63,13 @@ jobs:
             $p = Start-Process -FilePath $exe -ArgumentList '/S' -Wait -PassThru
             if ($p.ExitCode -ne 0) { throw "Round ${round}: the installer ended with $($p.ExitCode)" }
             $app = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Kiosk Browser.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-            if (-not $app) { throw "Round ${round}: Kiosk Browser.exe isn't under $env:LOCALAPPDATA\Programs (a per-user install)" }
+            if (-not $app) { throw "Round ${round}: Kiosk Browser.exe (the app's internal file name) isn't under $env:LOCALAPPDATA\Programs (a per-user install)" }
             Write-Output "Round ${round}: installed at $($app.FullName)"
           }
       - uses: actions/upload-artifact@v4
         continue-on-error: true # a full artifact store must not stop the build
         with:
-          name: KioskBrowser-Setup
+          name: Portal4U-Kiosk-Setup
           path: windows/dist/*.exe
           retention-days: 3
       - name: Attach it to the release

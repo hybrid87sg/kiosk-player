@@ -1,9 +1,9 @@
-# Kiosk Browser for Mac: a TEST build, for trying the kiosk on a real Mac.
-# It's the same app as the Windows Kiosk Browser (src/), built for macOS as a .zip
+# Portal4U Kiosk for Mac: a TEST build, for trying the kiosk on a real Mac.
+# It's the same app as the Windows Portal4U Kiosk (src/), built for macOS as a .zip
 # (Apple Silicon "arm64" and Intel "x64"). It isn't signed with an Apple certificate,
 # so macOS asks once before opening it (see README: "Mac test build").
 # The "Release" workflow uses this to add the Mac zips to a release.
-name: Kiosk Browser for Mac (test build)
+name: Portal4U Kiosk for Mac (test build)
 
 on:
   push:
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         continue-on-error: true # a full artifact store must not stop the build
         with:
-          name: KioskBrowser-mac-test
+          name: Portal4U-Kiosk-mac-test
           path: windows/dist/*.zip
           retention-days: 14
       - name: Attach it to the release

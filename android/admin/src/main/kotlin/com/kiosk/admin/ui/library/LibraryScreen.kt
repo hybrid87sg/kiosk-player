@@ -177,7 +177,7 @@ fun LibraryScreen(
                             }
                             if (showRemoved) {
                                 Text(
-                                    "Still in Google Drive, but not in Kiosk. Restore one to use it again.",
+                                    "Still in Google Drive, but not in Portal4U. Restore one to use it again.",
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(horizontal = 4.dp),
                                 )
@@ -230,7 +230,7 @@ fun LibraryScreen(
     confirmRemove?.let { m ->
         AlertDialog(
             onDismissRequest = { confirmRemove = null },
-            title = { Text("Remove ${m.filename} from Kiosk?") },
+            title = { Text("Remove ${m.filename} from Portal4U?") },
             text = { Text("It leaves the library, every playlist and every screen. It stays in Google Drive, and you can restore it from Expired and removed.") },
             confirmButton = {
                 TextButton(onClick = { confirmRemove = null; onRemove(m) }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
@@ -317,7 +317,7 @@ private fun MediaRow(m: Media, onSetExpiry: () -> Unit, onRemove: () -> Unit) {
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text("Show from / until…") }, onClick = { menu = false; onSetExpiry() })
-                DropdownMenuItem(text = { Text("Remove from Kiosk") }, onClick = { menu = false; onRemove() })
+                DropdownMenuItem(text = { Text("Remove from Portal4U") }, onClick = { menu = false; onRemove() })
             }
         }
     }

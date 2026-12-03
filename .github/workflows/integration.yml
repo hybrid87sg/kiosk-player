@@ -1,5 +1,5 @@
 # The Home Assistant integration (homeassistant/integration): its tests, run against the real
-# Kiosk server, lint, and Home Assistant's own checks (hassfest) on the packaged copy.
+# Portal4U server, lint, and Home Assistant's own checks (hassfest) on the packaged copy.
 name: Home Assistant integration
 
 on:

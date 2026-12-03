@@ -1,4 +1,4 @@
-"""Setting up Kiosk Player: the main server's address and a pairing code made there."""
+"""Setting up Portal4U Player: the main server's address and a pairing code made there."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 class KioskPlayerConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Pairs this Home Assistant with the main Kiosk server as one relay."""
+    """Pairs this Home Assistant with the main Portal4U server as one relay."""
 
     VERSION = 1
 
@@ -42,7 +42,7 @@ class KioskPlayerConfigFlow(ConfigFlow, domain=DOMAIN):
         except KioskConnectionError:
             return None, {CONF_URL: "cannot_connect"}
         except KioskError:
-            _LOGGER.exception("Unexpected answer while pairing with the Kiosk server")
+            _LOGGER.exception("Unexpected answer while pairing with the Portal4U server")
             return None, {"base": "unknown"}
         return result, {}
 

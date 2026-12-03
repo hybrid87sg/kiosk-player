@@ -67,7 +67,7 @@ object Watchdog {
 
     /**
      * When the app crashes: remember why, ask the alarm to reopen it in a few
-     * seconds, and end the process quietly (no "Kiosk Player has stopped" box
+     * seconds, and end the process quietly (no "Portal4U Player has stopped" box
      * left on the screen).
      */
     fun installCrashHandler(context: Context) {

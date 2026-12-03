@@ -1,5 +1,5 @@
-// Finds Kiosk servers on this PC's network, like the TV app: asks every address of each
-// local network (x.x.x.1–254) on port 3000 "are you a Kiosk server?" (/api/config).
+// Finds Portal4U servers on this PC's network, like the TV app: asks every address of each
+// local network (x.x.x.1–254) on port 3000 "are you a Portal4U server?" (/api/config).
 
 const os = require('node:os');
 

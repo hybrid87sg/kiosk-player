@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kiosk Signage relay</title>
+  <title>Portal4U relay</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -14,8 +14,8 @@
   <main class="relay">
     <div class="page-head">
       <div>
-        <h1 id="site">Kiosk Signage relay</h1>
-        <p class="sub">This Home Assistant passes this site's TVs through to the main Kiosk server.</p>
+        <h1 id="site">Portal4U relay</h1>
+        <p class="sub">This Home Assistant passes this site's TVs through to the main Portal4U server.</p>
       </div>
     </div>
     <div class="list" id="status"><p class="loading">Checking…</p></div>
@@ -57,7 +57,7 @@
         link.href = s.main_url;
         box.replaceChildren(
           pairingRow(s.pairing),
-          row('Main Kiosk server', s.main.reachable ? `Connected (version ${s.main.version})` : (s.main.reason || "Can't reach it. Check that Tailscale is running at both sites, and the main server address in this add-on's Configuration tab."), !s.main.reachable),
+          row('Main Portal4U server', s.main.reachable ? `Connected (version ${s.main.version})` : (s.main.reason || "Can't reach it. Check that Tailscale is running at both sites, and the main server address in this add-on's Configuration tab."), !s.main.reachable),
           row('TVs at this site', `${s.tvs_seen} active in the last 10 minutes`),
           row('Copies of files kept here', `${s.cache.files} files, ${size(s.cache.bytes)}`),
           row('Relay version', s.version),

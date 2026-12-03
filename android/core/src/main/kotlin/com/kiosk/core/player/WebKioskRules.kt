@@ -5,7 +5,7 @@ import java.net.URI
 import java.security.MessageDigest
 
 /**
- * A Web Kiosk's rules (0.12.0), the same as the Windows Kiosk Browser's
+ * A Web Kiosk's rules (0.12.0), the same as the Windows Portal4U Kiosk's
  * (windows/src/core/rules.js). Both are tested against shared/web-kiosk-rules.json.
  */
 object WebKioskRules {

@@ -41,8 +41,8 @@ jobs:
       - name: Give the APKs names that say which device they're for
         run: |
           mkdir -p apks
-          cp android/admin/build/outputs/apk/debug/admin-debug.apk apks/KioskAdmin-for-phone.apk
-          cp android/player/build/outputs/apk/debug/player-debug.apk apks/KioskPlayer-for-TV.apk
+          cp android/admin/build/outputs/apk/debug/admin-debug.apk apks/Portal4U-Admin-for-phone.apk
+          cp android/player/build/outputs/apk/debug/player-debug.apk apks/Portal4U-Player-for-TV.apk
 
       # Downloads are kept for 3 days: GitHub gives the account a fixed amount of
       # storage, and keeping every push's files for a month filled it. On an
@@ -52,13 +52,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         continue-on-error: ${{ github.event_name == 'push' }}
         with:
-          name: Kiosk-Admin-for-phone
-          path: apks/KioskAdmin-for-phone.apk
+          name: Portal4U-Admin-for-phone
+          path: apks/Portal4U-Admin-for-phone.apk
           retention-days: 3
 
       - uses: actions/upload-artifact@v4
         continue-on-error: ${{ github.event_name == 'push' }}
         with:
-          name: Kiosk-Player-for-TV
-          path: apks/KioskPlayer-for-TV.apk
+          name: Portal4U-Player-for-TV
+          path: apks/Portal4U-Player-for-TV.apk
           retention-days: 3

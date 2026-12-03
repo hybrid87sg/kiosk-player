@@ -1,4 +1,4 @@
-"""Kiosk Player integration tests, against a real Kiosk server (see conftest.py)."""
+"""Portal4U Player integration tests, against a real Portal4U server (see conftest.py)."""
 
 from __future__ import annotations
 
